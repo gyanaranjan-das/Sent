@@ -4,10 +4,10 @@ export function ToneSelector({ value, onChange, disabled = false }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[#BDDDFC]/90">
           Writing Tone
         </label>
-        <span className="text-xs text-zinc-500">
+        <span className="text-xs text-[#BDDDFC]/75">
           {WRITING_TONES.find((t) => t.id === value)?.description}
         </span>
       </div>
@@ -24,10 +24,10 @@ export function ToneSelector({ value, onChange, disabled = false }) {
               disabled={disabled}
               onClick={() => onChange(tone.id)}
               title={tone.description}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-500/50 disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#88BDF2]/60 disabled:cursor-not-allowed disabled:opacity-50 ${
                 isSelected
-                  ? 'border-sky-500 bg-sky-500/15 text-sky-200 shadow-[0_0_15px_rgba(14,165,233,0.18)]'
-                  : 'border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                  ? 'border-[#88BDF2] bg-[#88BDF2] text-[#1D2935] font-semibold shadow-sm'
+                  : 'border-[#6A89A7]/50 bg-[#2C3A47]/70 text-[#BDDDFC] hover:border-[#88BDF2]/60 hover:bg-[#6A89A7]/30'
               }`}
             >
               {tone.label}

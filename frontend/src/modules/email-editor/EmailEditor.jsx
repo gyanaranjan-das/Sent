@@ -48,14 +48,14 @@ export function EmailEditor({
   };
 
   return (
-    <section className="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/50 shadow-xl backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 px-5 py-4 sm:px-6">
+    <section className="flex flex-col rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 shadow-xl backdrop-blur-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#6A89A7]/35 px-5 py-4 sm:px-6">
         <div className="flex items-center gap-2.5">
-          <h2 className="font-display text-sm font-semibold text-zinc-100">
+          <h2 className="font-display text-sm font-semibold text-[#F4F8FD]">
             Email Workspace
           </h2>
           {isBusy ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#88BDF2]/20 px-2.5 py-0.5 text-[11px] font-medium text-[#BDDDFC]">
               <Loader2 className="h-3 w-3 animate-spin" />
               Writing...
             </span>
@@ -63,14 +63,14 @@ export function EmailEditor({
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                 isEdited
-                  ? 'bg-amber-500/15 text-amber-300'
-                  : 'bg-emerald-500/15 text-emerald-300'
+                  ? 'bg-amber-400/20 text-amber-200'
+                  : 'bg-[#88BDF2]/20 text-[#BDDDFC]'
               }`}
             >
               {isEdited ? 'Edited' : 'AI Ready'}
             </span>
           ) : (
-            <span className="rounded-full bg-zinc-800 px-2.5 py-0.5 text-[11px] font-medium text-zinc-400">
+            <span className="rounded-full bg-[#2C3A47] px-2.5 py-0.5 text-[11px] font-medium text-[#BDDDFC]/75">
               Empty
             </span>
           )}
@@ -122,24 +122,24 @@ export function EmailEditor({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800/60 bg-zinc-950/40 px-5 py-2.5 sm:px-6">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#6A89A7]/30 bg-[#2C3A47]/55 px-5 py-2.5 sm:px-6">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#BDDDFC]/75">
           Quick Refine:
         </span>
         <button
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('grammar')}
-          className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-md border border-[#6A89A7]/40 bg-[#384959]/80 px-2.5 py-1 text-[11px] font-medium text-[#F4F8FD] transition hover:border-[#88BDF2] hover:text-[#BDDDFC] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <SpellCheck className="h-3 w-3 text-sky-400" />
+          <SpellCheck className="h-3 w-3 text-[#88BDF2]" />
           Fix Grammar
         </button>
         <button
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('shorten')}
-          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md border border-[#6A89A7]/40 bg-[#384959]/80 px-2.5 py-1 text-[11px] font-medium text-[#F4F8FD] transition hover:border-[#88BDF2] hover:text-[#BDDDFC] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Make Shorter
         </button>
@@ -147,7 +147,7 @@ export function EmailEditor({
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('expand')}
-          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md border border-[#6A89A7]/40 bg-[#384959]/80 px-2.5 py-1 text-[11px] font-medium text-[#F4F8FD] transition hover:border-[#88BDF2] hover:text-[#BDDDFC] disabled:cursor-not-allowed disabled:opacity-40"
         >
           Expand Detail
         </button>
@@ -155,9 +155,9 @@ export function EmailEditor({
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('rewrite')}
-          className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-md border border-[#6A89A7]/40 bg-[#384959]/80 px-2.5 py-1 text-[11px] font-medium text-[#F4F8FD] transition hover:border-[#88BDF2] hover:text-[#BDDDFC] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Sparkles className="h-3 w-3 text-sky-400" />
+          <Sparkles className="h-3 w-3 text-[#88BDF2]" />
           Apply {activeTone} Tone
         </button>
         {onTransferToImprove && (
@@ -165,7 +165,7 @@ export function EmailEditor({
             type="button"
             disabled={!body.trim() || isBusy}
             onClick={onTransferToImprove}
-            className="ml-auto rounded-md border border-[#29364F] bg-[#151D30] px-2.5 py-1 text-[11px] font-medium text-[#5BE2F5] transition hover:border-[#5BE2F5]/50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="ml-auto rounded-md border border-[#6A89A7]/50 bg-[#2C3A47] px-2.5 py-1 text-[11px] font-medium text-[#88BDF2] transition hover:border-[#88BDF2] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Open in Improve →
           </button>
@@ -175,7 +175,7 @@ export function EmailEditor({
             type="button"
             disabled={!body.trim() || isBusy}
             onClick={onTransferToRewrite}
-            className="rounded-md border border-[#29364F] bg-[#151D30] px-2.5 py-1 text-[11px] font-medium text-[#5BE2F5] transition hover:border-[#5BE2F5]/50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-md border border-[#6A89A7]/50 bg-[#2C3A47] px-2.5 py-1 text-[11px] font-medium text-[#88BDF2] transition hover:border-[#88BDF2] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Open in Rewrite →
           </button>
@@ -186,7 +186,7 @@ export function EmailEditor({
         <div className="space-y-1.5">
           <label
             htmlFor="editor-subject"
-            className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+            className="text-xs font-semibold uppercase tracking-wider text-[#BDDDFC]/90"
           >
             Subject
           </label>
@@ -197,7 +197,7 @@ export function EmailEditor({
             onChange={(e) => onSubjectChange(e.target.value)}
             disabled={isBusy}
             placeholder="Generated subject line will appear here..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-2.5 text-sm font-medium text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+            className="w-full rounded-xl border border-[#6A89A7]/45 bg-[#2C3A47]/90 px-4 py-2.5 text-sm font-medium text-[#F4F8FD] placeholder-[#BDDDFC]/45 transition focus:border-[#88BDF2] focus:outline-none focus:ring-2 focus:ring-[#88BDF2]/30 disabled:opacity-60"
           />
         </div>
 
@@ -205,11 +205,11 @@ export function EmailEditor({
           <div className="flex items-center justify-between">
             <label
               htmlFor="editor-body"
-              className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+              className="text-xs font-semibold uppercase tracking-wider text-[#BDDDFC]/90"
             >
               Email Body
             </label>
-            <span className="text-[11px] text-zinc-500">
+            <span className="text-[11px] text-[#BDDDFC]/75">
               {wordCount} {wordCount === 1 ? 'word' : 'words'} • {charCount} chars
             </span>
           </div>
@@ -220,12 +220,12 @@ export function EmailEditor({
             onChange={(e) => onBodyChange(e.target.value)}
             disabled={isBusy}
             placeholder="Your AI-generated or refined email will appear here. You can edit any part directly before copying or sending."
-            className="w-full flex-1 resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-3.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+            className="w-full flex-1 resize-y rounded-xl border border-[#6A89A7]/45 bg-[#2C3A47]/90 px-4 py-3.5 text-sm leading-relaxed text-[#F4F8FD] placeholder-[#BDDDFC]/45 transition focus:border-[#88BDF2] focus:outline-none focus:ring-2 focus:ring-[#88BDF2]/30 disabled:opacity-60"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 bg-zinc-950/40 px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#6A89A7]/35 bg-[#2C3A47]/55 px-5 py-4 sm:px-6">
         <CopyExportBar subject={subject} body={body} />
 
         <Button
