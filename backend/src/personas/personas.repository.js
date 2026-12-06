@@ -4,7 +4,9 @@ import path from 'node:path';
 import { env } from '../config/env.js';
 import { OFFICIAL_PERSONAS, OFFICIAL_PERSONA_MAP } from './predefined/persona-library.js';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? '/tmp/sent-data'
+  : path.resolve(process.cwd(), 'data');
 const REQUESTS_FILE = path.join(DATA_DIR, 'persona-requests.json');
 
 const customPersonas = new Map();
