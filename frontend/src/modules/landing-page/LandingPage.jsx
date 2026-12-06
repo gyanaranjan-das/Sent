@@ -161,20 +161,6 @@ export function LandingPage() {
                 </Button>
               </a>
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-[#94A3B8]/85">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" />5 Writing Tones
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" />
-                Grammar &amp; Clarity Polish
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" />
-                One-Click Copy &amp; Resend
-              </span>
-            </div>
           </div>
 
           {/* Product Preview */}
