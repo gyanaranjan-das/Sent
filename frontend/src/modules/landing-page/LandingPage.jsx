@@ -10,7 +10,7 @@ import {
   SpellCheck,
   Wand2,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/button.jsx';
 import { Reveal } from '../../components/ui/reveal.jsx';
@@ -128,7 +128,20 @@ const FAQS = [
 export function LandingPage() {
   const [previewTone, setPreviewTone] = useState('professional');
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const [isStepPaused, setIsStepPaused] = useState(false);
   const activePreview = PREVIEW_TONES[previewTone];
+
+  useEffect(() => {
+    if (isStepPaused) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % STEPS.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, [isStepPaused]);
 
   return (
     <main className="relative">
@@ -239,21 +252,74 @@ export function LandingPage() {
       {/* How It Works + Benefits */}
       <section id="how-it-works" className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">How SENT Works</h2>
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((item, idx) => (
-              <Reveal key={item.step} delay={idx * 60}>
-                <div className="h-full rounded-2xl border border-[#262D38] bg-[#161B22] p-5 transition-colors duration-200 hover:border-[#364050]">
-                  <span className="text-xs font-bold tracking-wider text-[#60A5FA]">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="mt-2 font-display text-base font-semibold text-[#F0F4F8]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">How SENT Works</h2>
+            <span className="text-xs font-medium text-[#94A3B8]">
+              Describe → Choose Tone → Refine → Send
+            </span>
+          </div>
+
+          <div
+            className="relative mt-8"
+            onMouseEnter={() => setIsStepPaused(true)}
+            onMouseLeave={() => setIsStepPaused(false)}
+          >
+            {/* Desktop Flow Progress Track */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-8 right-8 top-7 hidden h-0.5 bg-[#262D38] lg:block"
+            >
+              <div
+                className="h-full bg-[#3B82F6] transition-all duration-500 ease-out"
+                style={{ width: `${(activeStep / (STEPS.length - 1)) * 100}%` }}
+              />
+            </div>
+
+            <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((item, idx) => {
+                const isActive = activeStep === idx;
+                const isPassed = idx <= activeStep;
+                return (
+                  <Reveal key={item.step} delay={idx * 60}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(idx)}
+                      onFocus={() => setActiveStep(idx)}
+                      className={`group relative flex h-full w-full flex-col rounded-2xl border p-5 text-left transition-all duration-300 ${
+                        isActive
+                          ? '-translate-y-1 border-[#3B82F6] bg-[#1E242E] shadow-lg'
+                          : 'border-[#262D38] bg-[#161B22] hover:border-[#364050]'
+                      }`}
+                    >
+                      <div className="flex w-full items-center justify-between">
+                        <span
+                          className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-bold tracking-wider transition-colors duration-300 ${
+                            isPassed
+                              ? 'bg-[#3B82F6] text-white'
+                              : 'bg-[#0B0E13] text-[#94A3B8]'
+                          }`}
+                        >
+                          STEP {item.step}
+                        </span>
+                        {idx < STEPS.length - 1 && (
+                          <ArrowRight
+                            className={`hidden h-4 w-4 transition-all duration-300 lg:block ${
+                              isActive
+                                ? 'translate-x-0.5 text-[#60A5FA]'
+                                : 'text-[#262D38] group-hover:text-[#94A3B8]'
+                            }`}
+                          />
+                        )}
+                      </div>
+                      <h3 className="mt-3 font-display text-base font-semibold text-[#F0F4F8]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{item.text}</p>
+                    </button>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
 
           <div className="mt-12 rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-6 sm:p-8">
