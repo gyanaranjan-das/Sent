@@ -1,41 +1,47 @@
-import pino from 'pino';
 import { env } from '../config/env.js';
 
-const createStructuredLogger = () => {
-  if (process.env.VERCEL) {
-    const emit = (level, message, meta = {}) => {
-      if (env.nodeEnv === 'test') return;
-      const entry = JSON.stringify({
-        level,
-        time: new Date().toISOString(),
-        service: 'sent-api',
-        msg: message,
-        ...meta,
-      });
-      if (level === 'error') console.error(entry);
-      else console.log(entry);
-    };
-    return {
-      info: (message, meta) => emit('info', message, meta),
-      warn: (message, meta) => emit('warn', message, meta),
-      error: (message, meta) => emit('error', message, meta),
-    };
+let pinoLogger = null;
+
+if (!process.env.VERCEL && env.nodeEnv !== 'test') {
+  try {
+    const { default: pino } = await import('pino');
+    pinoLogger = pino({
+      level: env.nodeEnv === 'production' ? 'info' : 'debug',
+      redact: {
+        paths: ['req.headers.authorization', 'apiKey', 'groqApiKey', 'resendApiKey', 'body', 'subject'],
+        censor: '[REDACTED]',
+      },
+      base: { service: 'sent-api' },
+    });
+  } catch {
+    pinoLogger = null;
   }
+}
 
-  const pinoLogger = pino({
-    level: env.nodeEnv === 'test' ? 'silent' : env.nodeEnv === 'production' ? 'info' : 'debug',
-    redact: {
-      paths: ['req.headers.authorization', 'apiKey', 'groqApiKey', 'resendApiKey', 'body', 'subject'],
-      censor: '[REDACTED]',
-    },
-    base: { service: 'sent-api' },
+const emitFallback = (level, message, meta = {}) => {
+  if (env.nodeEnv === 'test') return;
+  const entry = JSON.stringify({
+    level,
+    time: new Date().toISOString(),
+    service: 'sent-api',
+    msg: message,
+    ...meta,
   });
-
-  return {
-    info: (message, meta = {}) => pinoLogger.info(meta, message),
-    warn: (message, meta = {}) => pinoLogger.warn(meta, message),
-    error: (message, meta = {}) => pinoLogger.error(meta, message),
-  };
+  if (level === 'error') console.error(entry);
+  else console.log(entry);
 };
 
-export const logger = createStructuredLogger();
+export const logger = {
+  info(message, meta = {}) {
+    if (pinoLogger) pinoLogger.info(meta, message);
+    else emitFallback('info', message, meta);
+  },
+  warn(message, meta = {}) {
+    if (pinoLogger) pinoLogger.warn(meta, message);
+    else emitFallback('warn', message, meta);
+  },
+  error(message, meta = {}) {
+    if (pinoLogger) pinoLogger.error(meta, message);
+    else emitFallback('error', message, meta);
+  },
+};
