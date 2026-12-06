@@ -79,10 +79,34 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { step: '01', title: 'Describe your email', text: 'Enter natural-language intent or paste an existing draft.' },
-  { step: '02', title: 'Choose your preferred tone', text: 'Select tone and length to match your recipient.' },
-  { step: '03', title: 'Generate and refine', text: 'Let AI craft the draft, then edit or polish any line.' },
-  { step: '04', title: 'Copy or send', text: 'Copy to clipboard or explicitly send via Resend.' },
+  {
+    step: '01',
+    title: 'Describe your email',
+    text: 'Enter natural-language intent or paste an existing draft.',
+    previewLabel: 'Prompt',
+    previewValue: '"Request a frontend engineering internship at a software company."',
+  },
+  {
+    step: '02',
+    title: 'Choose your preferred tone',
+    text: 'Select tone and length to match your recipient.',
+    previewLabel: 'Parameters',
+    previewValue: 'Tone: Professional  •  Length: Medium  •  Persona: Student',
+  },
+  {
+    step: '03',
+    title: 'Generate and refine',
+    text: 'Let AI craft the draft, then edit or polish any line.',
+    previewLabel: 'Structured Output',
+    previewValue: 'Subject: Frontend Engineering Internship Inquiry  —  Editable body ready',
+  },
+  {
+    step: '04',
+    title: 'Copy or send',
+    text: 'Copy to clipboard or explicitly send via Resend.',
+    previewLabel: 'Delivery',
+    previewValue: 'Copied plain text to clipboard or confirmed delivery via Resend',
+  },
 ];
 
 const BENEFITS = [
