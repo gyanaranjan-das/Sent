@@ -17,12 +17,19 @@ export function Navbar({ health }) {
     <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3.5">
-          <NavLink to="/" className="flex items-center gap-2.5 focus:outline-none">
+          <NavLink
+            to="/"
+            className="flex items-center gap-1.5 focus:outline-none"
+            aria-label="SENT home"
+          >
             <img
-              src="/sent-logo.png"
-              alt="SENT logo"
-              className="h-8 w-auto rounded-md object-contain"
+              src="/sent-s-logo.png"
+              alt="S"
+              className="h-8 w-8 object-contain drop-shadow-[0_0_10px_rgba(14,165,233,0.35)]"
             />
+            <span className="font-display text-xl font-bold tracking-[0.18em] text-zinc-100">
+              ENT
+            </span>
           </NavLink>
           <div className="hidden h-5 w-px bg-zinc-800 sm:block" />
           <p className="hidden text-xs font-medium tracking-wide text-zinc-400 md:block">
