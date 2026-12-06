@@ -208,11 +208,10 @@ export function LandingPage() {
                       key={key}
                       type="button"
                       onClick={() => setPreviewTone(key)}
-                      className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
-                        previewTone === key
-                          ? 'bg-[#3B82F6] font-semibold text-[#FFFFFF]'
-                          : 'bg-[#0B0E13]/80 text-[#94A3B8] hover:text-[#F0F4F8]'
-                      }`}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${previewTone === key
+                        ? 'bg-[#3B82F6] font-semibold text-[#FFFFFF]'
+                        : 'bg-[#0B0E13]/80 text-[#94A3B8] hover:text-[#F0F4F8]'
+                        }`}
                     >
                       {item.label}
                     </button>
@@ -303,29 +302,26 @@ export function LandingPage() {
                       type="button"
                       onClick={() => setActiveStep(idx)}
                       onFocus={() => setActiveStep(idx)}
-                      className={`group relative flex h-full w-full flex-col rounded-2xl border p-5 text-left transition-all duration-300 ${
-                        isActive
-                          ? '-translate-y-1 border-[#3B82F6] bg-[#1E242E] shadow-lg'
-                          : 'border-[#262D38] bg-[#161B22] hover:border-[#364050]'
-                      }`}
+                      className={`group relative flex h-full w-full flex-col rounded-2xl border p-5 text-left transition-all duration-300 ${isActive
+                        ? '-translate-y-1 border-[#3B82F6] bg-[#1E242E] shadow-lg'
+                        : 'border-[#262D38] bg-[#161B22] hover:border-[#364050]'
+                        }`}
                     >
                       <div className="flex w-full items-center justify-between">
                         <span
-                          className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-bold tracking-wider transition-colors duration-300 ${
-                            isPassed
-                              ? 'bg-[#3B82F6] text-white'
-                              : 'bg-[#0B0E13] text-[#94A3B8]'
-                          }`}
+                          className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-bold tracking-wider transition-colors duration-300 ${isPassed
+                            ? 'bg-[#3B82F6] text-white'
+                            : 'bg-[#0B0E13] text-[#94A3B8]'
+                            }`}
                         >
                           STEP {item.step}
                         </span>
                         {idx < STEPS.length - 1 && (
                           <ArrowRight
-                            className={`hidden h-4 w-4 transition-all duration-300 lg:block ${
-                              isActive
-                                ? 'translate-x-0.5 text-[#60A5FA]'
-                                : 'text-[#262D38] group-hover:text-[#94A3B8]'
-                            }`}
+                            className={`hidden h-4 w-4 transition-all duration-300 lg:block ${isActive
+                              ? 'translate-x-0.5 text-[#60A5FA]'
+                              : 'text-[#262D38] group-hover:text-[#94A3B8]'
+                              }`}
                           />
                         )}
                       </div>
@@ -340,33 +336,33 @@ export function LandingPage() {
             </div>
           </div>
 
-          <Reveal delay={120}>
-            <div className="mt-14 border-t border-[#262D38] pt-12">
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <h3 className="font-display text-xl font-bold text-[#F0F4F8]">
-                  Built as a focused writing utility, not a chatbot
-                </h3>
-                <span className="text-xs text-[#94A3B8]">
-                  Predictable output with full editorial control
-                </span>
-              </div>
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {BENEFITS.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border border-[#262D38] bg-[#161B22] p-5 transition-colors duration-200 hover:border-[#364050]"
-                  >
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
-                      {item.label}
+              <Reveal delay={120}>
+                <div className="mt-14 border-t border-[#262D38] pt-12">
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                    <h3 className="font-display text-xl font-bold text-[#F0F4F8]">
+                      Built as a focused writing utility, not a chatbot
+                    </h3>
+                    <span className="text-xs text-[#94A3B8]">
+                      Predictable output with full editorial control
                     </span>
-                    <h4 className="mt-2 font-display text-sm font-semibold text-[#F0F4F8]">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{item.detail}</p>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {BENEFITS.map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-2xl border border-[#262D38] bg-[#161B22] p-5 transition-colors duration-200 hover:border-[#364050]"
+                      >
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
+                          {item.label}
+                        </span>
+                        <h4 className="mt-2 font-display text-sm font-semibold text-[#F0F4F8]">
+                          {item.title}
+                        </h4>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
           </Reveal>
         </div>
       </section>
@@ -395,9 +391,8 @@ export function LandingPage() {
                       >
                         <span>{faq.q}</span>
                         <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${
-                            isOpen ? 'rotate-180 text-[#3B82F6]' : ''
-                          }`}
+                          className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${isOpen ? 'rotate-180 text-[#3B82F6]' : ''
+                            }`}
                         />
                       </button>
                       {isOpen && (
