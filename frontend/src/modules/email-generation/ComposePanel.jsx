@@ -1,13 +1,11 @@
-import { Loader2, Sparkles, Wand2 } from 'lucide-react';
+import { Loader2, RefreshCw, Sparkles, Wand2 } from 'lucide-react';
 import { Button } from '../../components/ui/button.jsx';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs.jsx';
 import { IMPROVEMENT_MODES, QUICK_EXAMPLES } from '../../constants/emailOptions.js';
 import { LengthSelector } from '../length-control/LengthSelector.jsx';
 import { ToneSelector } from '../tone-selection/ToneSelector.jsx';
 
 export function ComposePanel({
-  activeTab,
-  onTabChange,
+  activeMode,
   description,
   onDescriptionChange,
   context,
@@ -18,6 +16,8 @@ export function ComposePanel({
   onDraftBodyChange,
   improvementMode,
   onImprovementModeChange,
+  improvementInstructions,
+  onImprovementInstructionsChange,
   tone,
   onToneChange,
   length,
@@ -25,48 +25,69 @@ export function ComposePanel({
   isBusy,
   onGenerate,
   onImprove,
+  onRewrite,
   onApplyExample,
 }) {
-  const isGenerateTab = activeTab === 'generate';
+  const isWrite = activeMode === 'write';
+  const isImprove = activeMode === 'improve';
+  const isRewrite = activeMode === 'rewrite';
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isGenerateTab) {
-      onGenerate();
-    } else {
-      onImprove();
-    }
+    if (isWrite) onGenerate();
+    else if (isImprove) onImprove();
+    else onRewrite();
   };
 
-  const canSubmit = isGenerateTab
+  const canSubmit = isWrite
     ? description.trim().length >= 5 && !isBusy
     : draftBody.trim().length >= 5 && !isBusy;
 
-  return (
-    <section className="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/50 p-5 shadow-xl backdrop-blur-sm sm:p-6">
-      <Tabs value={activeTab} onValueChange={onTabChange} className="flex flex-1 flex-col">
-        <TabsList className="mb-5">
-          <TabsTrigger value="generate">
-            <Sparkles className="h-3.5 w-3.5" />
-            Generate Email
-          </TabsTrigger>
-          <TabsTrigger value="improve">
-            <Wand2 className="h-3.5 w-3.5" />
-            Improve / Rewrite
-          </TabsTrigger>
-        </TabsList>
+  const buttonLabel = isWrite
+    ? isBusy
+      ? 'Crafting your email...'
+      : 'Generate Email'
+    : isImprove
+      ? isBusy
+        ? 'Improving draft...'
+        : 'Improve Email'
+      : isBusy
+        ? 'Rewriting email...'
+        : 'Rewrite Email';
 
-        <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-5">
-          <TabsContent value="generate" className="mt-0 space-y-5">
+  const ActionIcon = isWrite ? Sparkles : isImprove ? Wand2 : RefreshCw;
+
+  return (
+    <section className="flex flex-col rounded-2xl border border-[#29364F] bg-[#151D30]/85 p-5 shadow-xl backdrop-blur-sm sm:p-6">
+      <div className="mb-4 border-b border-[#29364F] pb-3">
+        <h2 className="font-display text-sm font-semibold text-[#F5F7FC]">
+          {isWrite
+            ? 'Write a New Email'
+            : isImprove
+              ? 'Improve Existing Draft'
+              : 'Rewrite Email Style'}
+        </h2>
+        <p className="mt-0.5 text-xs text-[#9BA8BD]">
+          {isWrite
+            ? 'Describe your intent in natural language.'
+            : isImprove
+              ? 'Fix grammar, clarity, and phrasing while preserving meaning.'
+              : 'Transform tone and length without changing facts.'}
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-5">
+        {isWrite ? (
+          <>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="description-input"
-                  className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#9BA8BD]"
                 >
-                  What do you want to say?
+                  Describe the email you want to write
                 </label>
-                <span className="text-[11px] text-zinc-500">{description.length}/2500</span>
+                <span className="text-[11px] text-[#9BA8BD]">{description.length}/2500</span>
               </div>
               <textarea
                 id="description-input"
@@ -75,19 +96,19 @@ export function ComposePanel({
                 onChange={(e) => onDescriptionChange(e.target.value)}
                 disabled={isBusy}
                 maxLength={2500}
-                placeholder="e.g., Write an email to a software company requesting an internship opportunity in frontend development..."
-                className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+                placeholder="Describe the email you want to write..."
+                className="w-full resize-none rounded-xl border border-[#29364F] bg-[#0B1020]/90 px-3.5 py-3 text-sm leading-relaxed text-[#F5F7FC] placeholder-[#9BA8BD]/50 transition focus:border-[#195BDC] focus:outline-none focus:ring-2 focus:ring-[#195BDC]/30 disabled:opacity-60"
               />
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-medium text-zinc-500">Try:</span>
+                <span className="text-[11px] font-medium text-[#9BA8BD]">Try:</span>
                 {QUICK_EXAMPLES.map((example) => (
                   <button
                     key={example.label}
                     type="button"
                     disabled={isBusy}
                     onClick={() => onApplyExample(example)}
-                    className="rounded-md border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] font-medium text-zinc-400 transition hover:border-sky-500/40 hover:text-sky-300 disabled:opacity-50"
+                    className="rounded-md border border-[#29364F] bg-[#1C2740]/80 px-2 py-1 text-[11px] font-medium text-[#9BA8BD] transition hover:border-[#5BE2F5]/50 hover:text-[#5BE2F5] disabled:opacity-50"
                   >
                     {example.label}
                   </button>
@@ -98,9 +119,9 @@ export function ComposePanel({
             <div className="space-y-2">
               <label
                 htmlFor="context-input"
-                className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                className="text-xs font-semibold uppercase tracking-wider text-[#9BA8BD]"
               >
-                Additional Context <span className="font-normal text-zinc-600">(Optional)</span>
+                Additional Context <span className="font-normal opacity-70">(Optional)</span>
               </label>
               <input
                 id="context-input"
@@ -109,19 +130,19 @@ export function ComposePanel({
                 onChange={(e) => onContextChange(e.target.value)}
                 disabled={isBusy}
                 maxLength={1500}
-                placeholder="Recipient name, your role, key skills, or deadline..."
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+                placeholder="Recipient role, organization, or key points..."
+                className="w-full rounded-xl border border-[#29364F] bg-[#0B1020]/90 px-3.5 py-2.5 text-sm text-[#F5F7FC] placeholder-[#9BA8BD]/50 transition focus:border-[#195BDC] focus:outline-none focus:ring-2 focus:ring-[#195BDC]/30 disabled:opacity-60"
               />
             </div>
-          </TabsContent>
-
-          <TabsContent value="improve" className="mt-0 space-y-5">
+          </>
+        ) : (
+          <>
             <div className="space-y-2">
               <label
                 htmlFor="draft-subject-input"
-                className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                className="text-xs font-semibold uppercase tracking-wider text-[#9BA8BD]"
               >
-                Existing Subject <span className="font-normal text-zinc-600">(Optional)</span>
+                Existing Subject <span className="font-normal opacity-70">(Optional)</span>
               </label>
               <input
                 id="draft-subject-input"
@@ -131,7 +152,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={300}
                 placeholder="Paste existing subject line..."
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+                className="w-full rounded-xl border border-[#29364F] bg-[#0B1020]/90 px-3.5 py-2.5 text-sm text-[#F5F7FC] placeholder-[#9BA8BD]/50 transition focus:border-[#195BDC] focus:outline-none focus:ring-2 focus:ring-[#195BDC]/30 disabled:opacity-60"
               />
             </div>
 
@@ -139,11 +160,11 @@ export function ComposePanel({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="draft-body-input"
-                  className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#9BA8BD]"
                 >
-                  Existing Email Draft
+                  Original Email Body
                 </label>
-                <span className="text-[11px] text-zinc-500">{draftBody.length}/10000</span>
+                <span className="text-[11px] text-[#9BA8BD]">{draftBody.length}/10000</span>
               </div>
               <textarea
                 id="draft-body-input"
@@ -152,59 +173,79 @@ export function ComposePanel({
                 onChange={(e) => onDraftBodyChange(e.target.value)}
                 disabled={isBusy}
                 maxLength={10000}
-                placeholder="Paste your rough draft or email content here to fix grammar, improve clarity, or rewrite in a new tone..."
-                className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+                placeholder="Paste your existing email draft here..."
+                className="w-full resize-none rounded-xl border border-[#29364F] bg-[#0B1020]/90 px-3.5 py-3 text-sm leading-relaxed text-[#F5F7FC] placeholder-[#9BA8BD]/50 transition focus:border-[#195BDC] focus:outline-none focus:ring-2 focus:ring-[#195BDC]/30 disabled:opacity-60"
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                Refinement Goal
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {IMPROVEMENT_MODES.map((mode) => {
-                  const isSelected = improvementMode === mode.id;
-                  return (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => onImprovementModeChange(mode.id)}
-                      className={`rounded-xl border px-3 py-2 text-left transition ${
-                        isSelected
-                          ? 'border-sky-500 bg-sky-500/15 text-sky-100'
-                          : 'border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-                      }`}
-                    >
-                      <div className="text-xs font-semibold">{mode.label}</div>
-                      <div className="mt-0.5 text-[11px] text-zinc-500">{mode.description}</div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </TabsContent>
+            {isImprove && (
+              <>
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA8BD]">
+                    Improvement Focus
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {IMPROVEMENT_MODES.map((mode) => {
+                      const isSelected = improvementMode === mode.id;
+                      return (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => onImprovementModeChange(mode.id)}
+                          className={`rounded-xl border px-3 py-2 text-left transition ${
+                            isSelected
+                              ? 'border-[#195BDC] bg-[#195BDC]/20 text-[#F5F7FC]'
+                              : 'border-[#29364F] bg-[#0B1020]/60 text-[#9BA8BD] hover:bg-[#1C2740] hover:text-[#F5F7FC]'
+                          }`}
+                        >
+                          <div className="text-xs font-semibold">{mode.label}</div>
+                          <div className="mt-0.5 text-[11px] opacity-75">{mode.description}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-          <ToneSelector value={tone} onChange={onToneChange} disabled={isBusy} />
+                <div className="space-y-2">
+                  <label
+                    htmlFor="improvement-instructions"
+                    className="text-xs font-semibold uppercase tracking-wider text-[#9BA8BD]"
+                  >
+                    Custom Instructions <span className="font-normal opacity-70">(Optional)</span>
+                  </label>
+                  <input
+                    id="improvement-instructions"
+                    type="text"
+                    value={improvementInstructions}
+                    onChange={(e) => onImprovementInstructionsChange(e.target.value)}
+                    disabled={isBusy}
+                    maxLength={1000}
+                    placeholder="e.g., Make it more respectful and remove repetition..."
+                    className="w-full rounded-xl border border-[#29364F] bg-[#0B1020]/90 px-3.5 py-2.5 text-sm text-[#F5F7FC] placeholder-[#9BA8BD]/50 transition focus:border-[#195BDC] focus:outline-none focus:ring-2 focus:ring-[#195BDC]/30 disabled:opacity-60"
+                  />
+                </div>
+              </>
+            )}
+          </>
+        )}
+
+        <ToneSelector value={tone} onChange={onToneChange} disabled={isBusy} />
+        {(isWrite || isRewrite) && (
           <LengthSelector value={length} onChange={onLengthChange} disabled={isBusy} />
+        )}
 
-          <div className="mt-auto pt-2">
-            <Button type="submit" variant="primary" size="lg" disabled={!canSubmit} className="w-full">
-              {isBusy ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  {isGenerateTab ? 'Generating Email...' : 'Refining Draft...'}
-                </>
-              ) : (
-                <>
-                  {isGenerateTab ? <Sparkles className="h-4 w-4" /> : <Wand2 className="h-4 w-4" />}
-                  {isGenerateTab ? 'Generate Email' : 'Improve & Rewrite Email'}
-                </>
-              )}
-            </Button>
-          </div>
-        </form>
-      </Tabs>
+        <div className="mt-auto pt-2">
+          <Button type="submit" variant="primary" size="lg" disabled={!canSubmit} className="w-full">
+            {isBusy ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <ActionIcon className="h-4 w-4" />
+            )}
+            {buttonLabel}
+          </Button>
+        </div>
+      </form>
     </section>
   );
 }

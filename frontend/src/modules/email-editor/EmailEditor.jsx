@@ -31,6 +31,20 @@ export function EmailEditor({
   const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0;
   const charCount = body.length;
 
+  const handleSafeRegenerate = () => {
+    if (isEdited && !window.confirm('Replace your manual edits with a regenerated draft?')) {
+      return;
+    }
+    onRegenerate();
+  };
+
+  const handleSafeReset = () => {
+    if (isEdited && !window.confirm('Discard your manual edits and reset the editor?')) {
+      return;
+    }
+    onReset();
+  };
+
   return (
     <section className="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/50 shadow-xl backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 px-5 py-4 sm:px-6">
@@ -84,7 +98,7 @@ export function EmailEditor({
                 variant="secondary"
                 size="sm"
                 disabled={!canRegenerate || isBusy}
-                onClick={onRegenerate}
+                onClick={handleSafeRegenerate}
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${isBusy ? 'animate-spin' : ''}`} />
                 Regenerate
@@ -97,7 +111,7 @@ export function EmailEditor({
             variant="secondary"
             size="sm"
             disabled={!hasContent || isBusy}
-            onClick={onReset}
+            onClick={handleSafeReset}
             className="hover:text-rose-300"
           >
             <Eraser className="h-3.5 w-3.5" />

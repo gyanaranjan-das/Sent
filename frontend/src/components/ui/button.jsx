@@ -3,11 +3,11 @@ import { cn } from '../../lib/utils.js';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-950/50 hover:from-sky-400 hover:to-blue-500',
+    'bg-gradient-to-r from-[#195BDC] to-[#1247B5] text-[#F5F7FC] shadow-lg shadow-[#0B1020]/60 hover:from-[#2167EE] hover:to-[#195BDC]',
   secondary:
-    'border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100',
-  light: 'bg-zinc-100 text-zinc-950 shadow-sm hover:bg-white',
-  ghost: 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100',
+    'border border-[#29364F] bg-[#151D30] text-[#F5F7FC] hover:border-[#3A4C6E] hover:bg-[#1C2740]',
+  light: 'bg-[#F5F7FC] text-[#0B1020] shadow-sm hover:bg-white',
+  ghost: 'text-[#9BA8BD] hover:bg-[#1C2740] hover:text-[#F5F7FC]',
 };
 
 const SIZE_CLASSES = {

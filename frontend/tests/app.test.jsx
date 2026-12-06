@@ -76,13 +76,13 @@ describe('Workspace & Landing Page UI', () => {
   it('renders the Landing Page at root route with standalone S logo and workspace CTA', () => {
     render(<App />);
     expect(
-      screen.getByRole('heading', { level: 1, name: /Describe it\. Refine it\./i })
+      screen.getByRole('heading', { level: 1, name: /Write emails that/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Open Writing Workspace/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Start Writing/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByAltText('SENT folded S mark').length).toBeGreaterThan(0);
   });
 
-  it('renders the Dashboard email composition workspace', () => {
+  it('renders the Dashboard email composition workspace with sidebar modes', () => {
     render(
       <MemoryRouter>
         <TooltipProvider>
@@ -91,6 +91,9 @@ describe('Workspace & Landing Page UI', () => {
       </MemoryRouter>
     );
     expect(screen.getByText('AI Email Composition Studio')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Write Email/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Improve Email/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Rewrite Email/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Generate Email/i })).toBeDisabled();
     expect(screen.getByLabelText('Subject')).toBeInTheDocument();
     expect(screen.getByLabelText('Email Body')).toBeInTheDocument();

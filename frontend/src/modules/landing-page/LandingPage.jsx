@@ -1,10 +1,13 @@
 import {
   ArrowRight,
   CheckCircle2,
-  Copy,
+  ChevronDown,
   Mail,
+  RefreshCw,
+  Send,
   Sliders,
   Sparkles,
+  SpellCheck,
   Wand2,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -16,7 +19,7 @@ const PREVIEW_TONES = {
   professional: {
     label: 'Professional',
     subject: 'Frontend Engineering Internship Inquiry',
-    body: 'Dear Hiring Team,\n\nI am writing to express my interest in a Frontend Engineering internship with your team. I have built responsive React and TypeScript interfaces and would welcome the opportunity to contribute.\n\nBest regards,\n[Your Name]',
+    body: 'Dear Hiring Team,\n\nI am writing to express my interest in a Frontend Engineering internship with your team. I have built responsive React and JavaScript interfaces and would welcome the opportunity to contribute.\n\nBest regards,\n[Your Name]',
   },
   concise: {
     label: 'Concise',
@@ -33,54 +36,91 @@ const PREVIEW_TONES = {
 const FEATURES = [
   {
     icon: Sparkles,
-    title: 'Natural-Language Generation',
+    title: 'AI Email Generation',
     description:
-      'Describe what you need in plain English and get a complete subject, greeting, body, and sign-off.',
+      'Describe what you need in plain language and get a structured subject, greeting, body, and sign-off.',
   },
   {
     icon: Sliders,
-    title: 'Tone & Length Control',
+    title: 'Multiple Writing Tones',
     description:
-      'Switch between Formal, Friendly, Concise, Professional, and Persuasive styles with Short, Medium, or Detailed length.',
+      'Choose Formal, Friendly, Concise, Professional, or Persuasive styles with Short, Medium, or Detailed length.',
   },
   {
     icon: Wand2,
-    title: 'Grammar & Draft Refinement',
+    title: 'Email Improvement',
     description:
-      'Paste rough drafts to fix grammar, remove repetition, shorten, expand, or transform tone without losing intent.',
+      'Paste rough drafts to elevate phrasing, clarity, and structure while preserving your original intent.',
   },
   {
-    icon: Copy,
-    title: 'Edit, Copy & Optional Send',
+    icon: SpellCheck,
+    title: 'Grammar Correction',
     description:
-      'Fine-tune every word in the interactive editor, copy with one click, or explicitly send via Resend.',
+      'Eliminate spelling, punctuation, and grammatical mistakes automatically without changing your meaning.',
+  },
+  {
+    icon: RefreshCw,
+    title: 'Smart Rewriting',
+    description:
+      'Transform informal notes into polished business emails, or shorten and expand drafts on demand.',
+  },
+  {
+    icon: Send,
+    title: 'Email Delivery',
+    description:
+      'Copy formatted plain text in one click or explicitly send your approved draft through Resend.',
   },
 ];
 
 const STEPS = [
-  { step: '01', title: 'Describe', text: 'Enter your intent or paste an existing draft.' },
-  { step: '02', title: 'Generate', text: 'Choose tone and length; AI structures the email.' },
-  { step: '03', title: 'Refine', text: 'Fix grammar, shorten, expand, or rewrite.' },
-  { step: '04', title: 'Edit & Send', text: 'Review, copy to clipboard, or send via Resend.' },
+  { step: '01', title: 'Describe your email', text: 'Enter natural-language intent or paste an existing draft.' },
+  { step: '02', title: 'Choose your preferred tone', text: 'Select tone and length to match your recipient.' },
+  { step: '03', title: 'Generate and refine', text: 'Let AI craft the draft, then edit or polish any line.' },
+  { step: '04', title: 'Copy or send', text: 'Copy to clipboard or explicitly send via Resend.' },
+];
+
+const BENEFITS = [
+  'Save writing time on daily professional and academic emails',
+  'Communicate professionally across every context',
+  'Improve writing clarity and eliminate awkward phrasing',
+  'Reduce repetitive editing and formatting overhead',
+  'Create and send emails confidently with full human control',
 ];
 
 const FAQS = [
   {
-    q: 'Is SENT a full email client or inbox?',
-    a: 'No. SENT is a focused AI writing and communication assistant designed to help you compose, refine, copy, or send emails faster.',
+    q: 'What is SENT?',
+    a: 'SENT is an AI-powered email writing and communication assistant that turns short natural-language descriptions or rough drafts into polished, ready-to-send emails.',
   },
   {
-    q: 'Will SENT ever send an email automatically?',
-    a: 'Never. Email delivery via Resend always requires your explicit review and confirmation.',
+    q: 'How does AI email generation work?',
+    a: 'Your description, selected tone, and length are validated by the Express backend and processed through Groq LLM prompt templates to return a structured subject and body.',
   },
   {
-    q: 'Are my drafts or API keys stored in a database?',
-    a: 'No. The MVP is stateless with no database, and all API credentials remain strictly on the backend.',
+    q: 'Can I choose different writing tones?',
+    a: 'Yes. SENT supports Formal, Friendly, Concise, Professional, and Persuasive tones, alongside Short, Medium, and Detailed length controls.',
+  },
+  {
+    q: 'Can I improve existing emails?',
+    a: 'Yes. Switch to Improve Email in the workspace to paste an existing draft, fix grammar and clarity, or apply custom improvement instructions.',
+  },
+  {
+    q: 'Can I edit generated emails?',
+    a: 'Yes. Both the subject and body are fully editable in the workspace, and your original AI baseline is preserved separately so you can revert anytime.',
+  },
+  {
+    q: 'Can SENT send emails?',
+    a: 'Yes, optionally through Resend when configured on the backend. Sending always requires your explicit review and confirmation—SENT never sends automatically.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No account or sign-up is required for the MVP. You can open the workspace and start writing immediately.',
   },
 ];
 
 export function LandingPage() {
   const [previewTone, setPreviewTone] = useState('professional');
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const activePreview = PREVIEW_TONES[previewTone];
 
   return (
@@ -89,27 +129,27 @@ export function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-sky-500/25 bg-sky-500/10 px-3.5 py-1.5 text-xs font-medium text-sky-300">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#5BE2F5]/30 bg-[#151D30] px-3.5 py-1.5 text-xs font-medium text-[#5BE2F5]">
               <BrandLogo size="sm" className="h-4 w-4" />
-              <span>AI-Powered Email Writing Assistant</span>
+              <span>AI Email Assistant</span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl">
-              Describe it. Refine it.{' '}
-              <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                Send it.
+            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-[#F5F7FC] sm:text-5xl">
+              Write emails that{' '}
+              <span className="bg-gradient-to-r from-[#5BE2F5] to-[#195BDC] bg-clip-text text-transparent">
+                sound like you.
               </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
-              Transform short natural-language descriptions or rough drafts into clear,
-              grammatically accurate, professionally structured emails in seconds.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9BA8BD]">
+              Turn your thoughts into clear, professional, and well-written emails with the power
+              of AI. Describe it. Refine it. Send it.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link to="/workspace">
                 <Button variant="primary" size="lg">
-                  Open Writing Workspace
+                  Start Writing
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
@@ -120,28 +160,28 @@ export function LandingPage() {
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-zinc-400">
+            <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-[#9BA8BD]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-sky-400" />5 Writing Tones
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#5BE2F5]" />5 Writing Tones
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-sky-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#5BE2F5]" />
                 Grammar &amp; Clarity Polish
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-sky-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#5BE2F5]" />
                 One-Click Copy &amp; Resend
               </span>
             </div>
           </div>
 
-          {/* Interactive Product Preview */}
+          {/* Product Preview */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-5 shadow-2xl backdrop-blur-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-zinc-300">
-                  <Mail className="h-4 w-4 text-sky-400" />
-                  Interactive Tone Preview
+            <div className="rounded-2xl border border-[#29364F] bg-[#151D30]/90 p-5 shadow-2xl backdrop-blur-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#29364F] pb-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#F5F7FC]">
+                  <Mail className="h-4 w-4 text-[#5BE2F5]" />
+                  Sample Tone Preview
                 </div>
                 <div className="flex gap-1.5">
                   {Object.entries(PREVIEW_TONES).map(([key, item]) => (
@@ -151,8 +191,8 @@ export function LandingPage() {
                       onClick={() => setPreviewTone(key)}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
                         previewTone === key
-                          ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-500/50'
-                          : 'bg-zinc-950/70 text-zinc-400 hover:text-zinc-200'
+                          ? 'bg-[#195BDC]/25 text-[#5BE2F5] ring-1 ring-[#195BDC]'
+                          : 'bg-[#0B1020]/70 text-[#9BA8BD] hover:text-[#F5F7FC]'
                       }`}
                     >
                       {item.label}
@@ -162,11 +202,11 @@ export function LandingPage() {
               </div>
 
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-xs">
-                  <span className="font-semibold text-zinc-500">Subject: </span>
-                  <span className="font-medium text-zinc-100">{activePreview.subject}</span>
+                <div className="rounded-xl border border-[#29364F] bg-[#0B1020]/90 px-3.5 py-2.5 text-xs">
+                  <span className="font-semibold text-[#9BA8BD]">Subject: </span>
+                  <span className="font-medium text-[#F5F7FC]">{activePreview.subject}</span>
                 </div>
-                <div className="whitespace-pre-wrap rounded-xl border border-zinc-800 bg-zinc-950/80 p-4 text-xs leading-relaxed text-zinc-300">
+                <div className="whitespace-pre-wrap rounded-xl border border-[#29364F] bg-[#0B1020]/90 p-4 text-xs leading-relaxed text-[#F5F7FC]/90">
                   {activePreview.body}
                 </div>
               </div>
@@ -176,90 +216,121 @@ export function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="border-t border-zinc-800/70 bg-zinc-950/40 py-16">
+      <section id="features" className="border-t border-[#29364F]/70 bg-[#151D30]/35 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-bold text-zinc-50">
+            <h2 className="font-display text-2xl font-bold text-[#F5F7FC]">
               Built for fast, intentional communication
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              Every module in SENT focuses on turning your intent into ready-to-send writing.
+            <p className="mt-2 text-sm text-[#9BA8BD]">
+              Six focused capabilities designed to take you from rough thought to polished message.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-zinc-800/90 bg-zinc-900/50 p-5"
+                className="rounded-2xl border border-[#29364F] bg-[#151D30]/80 p-5 transition hover:border-[#195BDC]/70 hover:bg-[#1C2740]/80"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#195BDC]/20 text-[#5BE2F5]">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="mt-3 font-display text-sm font-semibold text-zinc-100">{title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{description}</p>
+                <h3 className="mt-3 font-display text-sm font-semibold text-[#F5F7FC]">{title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#9BA8BD]">{description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
+      {/* How It Works + Benefits */}
       <section id="how-it-works" className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-zinc-50">How SENT Works</h2>
+          <h2 className="font-display text-2xl font-bold text-[#F5F7FC]">How SENT Works</h2>
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5"
+                className="rounded-2xl border border-[#29364F] bg-[#151D30]/60 p-5"
               >
-                <span className="text-xs font-bold tracking-wider text-sky-400">
+                <span className="text-xs font-bold tracking-wider text-[#5BE2F5]">
                   STEP {item.step}
                 </span>
-                <h3 className="mt-2 font-display text-base font-semibold text-zinc-100">
+                <h3 className="mt-2 font-display text-base font-semibold text-[#F5F7FC]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">{item.text}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#9BA8BD]">{item.text}</p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-12 rounded-2xl border border-[#29364F] bg-[#151D30]/70 p-6 sm:p-8">
+            <h3 className="font-display text-lg font-bold text-[#F5F7FC]">Why teams &amp; individuals use SENT</h3>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {BENEFITS.map((benefit) => (
+                <div key={benefit} className="flex items-start gap-2.5 text-xs text-[#9BA8BD]">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22C58B]" />
+                  <span>{benefit}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ + CTA */}
-      <section className="border-t border-zinc-800/70 bg-zinc-950/40 py-16">
+      {/* FAQ + Final CTA */}
+      <section id="faq" className="border-t border-[#29364F]/70 bg-[#151D30]/35 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-2xl font-bold text-zinc-50">
+              <h2 className="font-display text-2xl font-bold text-[#F5F7FC]">
                 Frequently Asked Questions
               </h2>
-              <div className="mt-6 space-y-3">
-                {FAQS.map((faq) => (
-                  <div
-                    key={faq.q}
-                    className="rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-4"
-                  >
-                    <h3 className="text-sm font-semibold text-zinc-100">{faq.q}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">{faq.a}</p>
-                  </div>
-                ))}
+              <div className="mt-6 space-y-2.5">
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div
+                      key={faq.q}
+                      className="rounded-xl border border-[#29364F] bg-[#151D30]/80"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                        className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-[#F5F7FC]"
+                      >
+                        <span>{faq.q}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-[#9BA8BD] transition-transform ${
+                            isOpen ? 'rotate-180 text-[#5BE2F5]' : ''
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="border-t border-[#29364F]/70 px-4 py-3 text-xs leading-relaxed text-[#9BA8BD]">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-sky-500/25 bg-gradient-to-br from-sky-500/10 to-blue-600/10 p-8 lg:col-span-5">
+            <div className="flex flex-col justify-center rounded-2xl border border-[#195BDC]/40 bg-gradient-to-br from-[#195BDC]/15 to-[#5BE2F5]/10 p-8 lg:col-span-5">
               <BrandLogo size="lg" />
-              <h3 className="mt-4 font-display text-xl font-bold text-zinc-50">
-                Ready to write better emails?
+              <h3 className="mt-4 font-display text-xl font-bold text-[#F5F7FC]">
+                Your next email starts with a thought.
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                Jump straight into the SENT composition workspace—no account or sign-up required.
+              <p className="mt-2 text-xs leading-relaxed text-[#9BA8BD]">
+                Let SENT turn that thought into a message worth sending—no account required.
               </p>
               <div className="mt-6">
                 <Link to="/workspace">
                   <Button variant="primary" size="lg" className="w-full sm:w-auto">
-                    Launch Workspace
+                    Start Writing
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
