@@ -1,25 +1,35 @@
 import { cn } from '../../lib/utils.js';
 
 const SIZE_MAP = {
-  sm: 'h-7 w-7',
-  md: 'h-8 w-8',
-  lg: 'h-10 w-10',
+  sm: { img: 'h-6 w-6', text: 'text-sm tracking-[0.14em]' },
+  md: { img: 'h-8 w-8', text: 'text-lg tracking-[0.16em]' },
+  lg: { img: 'h-10 w-10', text: 'text-2xl tracking-[0.18em]' },
 };
 
-export function BrandLogo({ size = 'md', showName = false, className }) {
+export function BrandLogo({ size = 'md', showWordmark = true, className }) {
+  const dims = SIZE_MAP[size] || SIZE_MAP.md;
+
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
+    <span className={cn('group inline-flex items-center gap-1 select-none', className)}>
       <img
         src="/branding/sent-s-logo.png"
         alt="SENT folded S mark"
         className={cn(
-          SIZE_MAP[size] || SIZE_MAP.md,
-          'shrink-0 object-contain drop-shadow-[0_0_12px_rgba(14,165,233,0.35)]'
+          dims.img,
+          'animate-sent-float shrink-0 object-contain drop-shadow-[0_0_12px_rgba(136,189,242,0.45)] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3'
         )}
       />
-      {showName && (
-        <span className="font-display text-base font-bold tracking-[0.2em] text-zinc-100">
-          SENT
+      {showWordmark && (
+        <span
+          className={cn(
+            dims.text,
+            'font-display font-extrabold text-[#F4F8FD] transition-all duration-300 group-hover:tracking-[0.2em]'
+          )}
+        >
+          <span className="text-[#88BDF2] transition-colors duration-300 group-hover:text-[#BDDDFC]">
+            E
+          </span>
+          NT
         </span>
       )}
     </span>

@@ -52,3 +52,31 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--sent-accent);
 }
+
+@keyframes sent-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes sent-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sent-float {
+  animation: sent-float 4s ease-in-out infinite;
+}
+
+.animate-sent-fade-up {
+  animation: sent-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

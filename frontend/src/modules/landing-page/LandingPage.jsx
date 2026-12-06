@@ -136,7 +136,7 @@ export function LandingPage() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[#88BDF2]/40 bg-[#6A89A7]/25 px-3.5 py-1.5 text-xs font-medium text-[#BDDDFC]">
-              <BrandLogo size="sm" className="h-4 w-4" />
+              <BrandLogo size="sm" showWordmark={false} />
               <span>AI Email Assistant</span>
             </div>
 

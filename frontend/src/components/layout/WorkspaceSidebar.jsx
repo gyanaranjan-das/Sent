@@ -35,14 +35,11 @@ export function WorkspaceSidebar({ activeMode, onModeChange }) {
       </div>
 
       <aside className="hidden w-60 shrink-0 flex-col rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 p-4 backdrop-blur-sm lg:flex">
-        <div className="flex items-center gap-3 border-b border-[#6A89A7]/35 pb-4">
+        <div className="flex items-center justify-between border-b border-[#6A89A7]/35 pb-4">
           <BrandLogo size="md" />
-          <div>
-            <div className="font-display text-sm font-bold tracking-wide text-[#F4F8FD]">
-              SENT Studio
-            </div>
-            <div className="text-[11px] text-[#BDDDFC]/80">MVP v1.0</div>
-          </div>
+          <span className="rounded-md bg-[#2C3A47] px-2 py-0.5 text-[10px] font-semibold text-[#BDDDFC]/85">
+            v1.0
+          </span>
         </div>
 
         <nav className="mt-4 flex flex-1 flex-col gap-1.5" aria-label="Workspace modes">
