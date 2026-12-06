@@ -1,4 +1,4 @@
-import { RefreshCw, Sparkles, Wand2 } from 'lucide-react';
+import { RefreshCw, Sparkles, Users, Wand2 } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { BrandLogo } from '../../modules/branding/BrandLogo.jsx';
 
@@ -6,12 +6,13 @@ const NAV_ITEMS = [
   { id: 'write', label: 'Write Email', description: 'Generate from intent', icon: Sparkles },
   { id: 'improve', label: 'Improve Email', description: 'Grammar & clarity polish', icon: Wand2 },
   { id: 'rewrite', label: 'Rewrite Email', description: 'Transform tone & length', icon: RefreshCw },
+  { id: 'personas', label: 'Personas', description: 'Library, custom & requests', icon: Users },
 ];
 
 export function WorkspaceSidebar({ activeMode, onModeChange }) {
   return (
     <>
-      <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-xl border border-[#6A89A7]/40 bg-[#2C3A47]/80 p-1 lg:hidden">
+      <div className="mb-4 grid grid-cols-4 gap-1.5 rounded-xl border border-[#6A89A7]/40 bg-[#2C3A47]/80 p-1 lg:hidden">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const isActive = activeMode === id;
           return (

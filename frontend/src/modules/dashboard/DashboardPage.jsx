@@ -7,12 +7,14 @@ import { useEmailDelivery } from '../../hooks/useEmailDelivery.js';
 import { useEmailGeneration } from '../../hooks/useEmailGeneration.js';
 import { useEmailImprovement } from '../../hooks/useEmailImprovement.js';
 import { useEmailRewrite } from '../../hooks/useEmailRewrite.js';
+import { usePersonas } from '../../hooks/usePersonas.js';
 import { NotFoundPage } from '../../pages/NotFoundPage.jsx';
 import { SendEmailModal } from '../email-delivery/SendEmailModal.jsx';
 import { EmailEditor } from '../email-editor/EmailEditor.jsx';
 import { ComposePanel } from '../email-generation/ComposePanel.jsx';
+import { PersonasPage } from '../personas/PersonasPage.jsx';
 
-const VALID_MODES = ['write', 'improve', 'rewrite'];
+const VALID_MODES = ['write', 'improve', 'rewrite', 'personas'];
 
 export function DashboardPage({ health }) {
   const { mode } = useParams();
@@ -40,6 +42,18 @@ export function DashboardPage({ health }) {
   const { isImproving, improve } = useEmailImprovement();
   const { isRewriting, rewrite } = useEmailRewrite();
   const { isSending, send } = useEmailDelivery();
+  const {
+    officialPersonas,
+    customPersonas,
+    selectedPersonaId,
+    selectedPersona,
+    setSelectedPersonaId,
+    createCustomPersona,
+    updateCustomPersona,
+    deleteCustomPersona,
+    submitPersonaRequest,
+    getAiPersonaPayload,
+  } = usePersonas();
 
   if (mode && !VALID_MODES.includes(mode)) {
     return <NotFoundPage />;
@@ -86,7 +100,13 @@ export function DashboardPage({ health }) {
 
   const handleGenerate = async () => {
     try {
-      const data = await generate({ description, tone, length, context });
+      const data = await generate({
+        description,
+        tone,
+        length,
+        context,
+        ...getAiPersonaPayload(),
+      });
       applyAiResult(data, 'write', 'Generated');
       toast.success('Email draft generated.');
     } catch (error) {
@@ -102,6 +122,7 @@ export function DashboardPage({ health }) {
         mode: improvementMode,
         tone,
         instructions: improvementInstructions,
+        ...getAiPersonaPayload(),
       });
       applyAiResult(data, 'improve', 'Improved');
       toast.success('Email draft improved.');
@@ -117,6 +138,7 @@ export function DashboardPage({ health }) {
         body: draftBody,
         tone,
         length,
+        ...getAiPersonaPayload(),
       });
       applyAiResult(data, 'rewrite', 'Rewritten');
       toast.success('Email rewritten.');
@@ -135,12 +157,14 @@ export function DashboardPage({ health }) {
               body: editedBody,
               tone,
               length,
+              ...getAiPersonaPayload(),
             })
           : await improve({
               subject: editedSubject,
               body: editedBody,
               mode: action,
               tone,
+              ...getAiPersonaPayload(),
             });
       applyAiResult(data, null, action === 'rewrite' ? 'Rewritten' : 'Refined');
       toast.success('Email updated.');
@@ -216,11 +240,28 @@ export function DashboardPage({ health }) {
       <div className="flex flex-col gap-6 lg:flex-row">
         <WorkspaceSidebar activeMode={activeMode} onModeChange={handleModeChange} />
 
-        <div className="grid flex-1 grid-cols-1 gap-6 xl:grid-cols-12">
-          <div className="xl:col-span-5">
-            <ComposePanel
-              activeMode={activeMode}
-              description={description}
+        {activeMode === 'personas' ? (
+          <PersonasPage
+            officialPersonas={officialPersonas}
+            customPersonas={customPersonas}
+            selectedPersonaId={selectedPersonaId}
+            onSelectPersona={setSelectedPersonaId}
+            onCreateCustom={createCustomPersona}
+            onUpdateCustom={updateCustomPersona}
+            onDeleteCustom={deleteCustomPersona}
+            onSubmitRequest={submitPersonaRequest}
+          />
+        ) : (
+          <div className="grid flex-1 grid-cols-1 gap-6 xl:grid-cols-12">
+            <div className="xl:col-span-5">
+              <ComposePanel
+                activeMode={activeMode}
+                officialPersonas={officialPersonas}
+                customPersonas={customPersonas}
+                selectedPersonaId={selectedPersonaId}
+                selectedPersona={selectedPersona}
+                onSelectPersona={setSelectedPersonaId}
+                description={description}
               onDescriptionChange={setDescription}
               context={context}
               onContextChange={setContext}
@@ -265,6 +306,7 @@ export function DashboardPage({ health }) {
             />
           </div>
         </div>
+        )}
       </div>
 
       <SendEmailModal

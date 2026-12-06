@@ -2,10 +2,16 @@ import { Loader2, RefreshCw, Sparkles, Wand2 } from 'lucide-react';
 import { Button } from '../../components/ui/button.jsx';
 import { IMPROVEMENT_MODES, QUICK_EXAMPLES } from '../../constants/emailOptions.js';
 import { LengthSelector } from '../length-control/LengthSelector.jsx';
+import { PersonaSelector } from '../personas/PersonaSelector.jsx';
 import { ToneSelector } from '../tone-selection/ToneSelector.jsx';
 
 export function ComposePanel({
   activeMode,
+  officialPersonas,
+  customPersonas,
+  selectedPersonaId,
+  selectedPersona,
+  onSelectPersona,
   description,
   onDescriptionChange,
   context,
@@ -77,6 +83,15 @@ export function ComposePanel({
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-5">
+        <PersonaSelector
+          officialPersonas={officialPersonas}
+          customPersonas={customPersonas}
+          selectedPersonaId={selectedPersonaId}
+          selectedPersona={selectedPersona}
+          onSelectPersona={onSelectPersona}
+          disabled={isBusy}
+        />
+
         {isWrite ? (
           <>
             <div className="space-y-2">

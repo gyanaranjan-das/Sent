@@ -94,6 +94,8 @@ describe('Workspace & Landing Page UI', () => {
     expect(screen.getByRole('button', { name: /^Write Email/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Improve Email/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Rewrite Email/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /^Personas/i }).length).toBeGreaterThan(0);
+    expect(screen.getByLabelText(/Writing Persona/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Generate Email/i })).toBeDisabled();
     expect(screen.getByLabelText('Subject')).toBeInTheDocument();
     expect(screen.getByLabelText('Email Body')).toBeInTheDocument();
