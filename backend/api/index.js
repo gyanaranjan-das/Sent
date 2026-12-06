@@ -1,16 +1,17 @@
-import { createApp } from '../src/app.js';
-
-let appInstance;
+let appInstance = null;
 let initError = null;
 
-try {
-  appInstance = createApp();
-} catch (error) {
-  initError = error;
-  console.error('Failed to initialize Express app:', error);
-}
+export default async function handler(req, res) {
+  if (!appInstance && !initError) {
+    try {
+      const { createApp } = await import('../src/app.js');
+      appInstance = createApp();
+    } catch (error) {
+      initError = error;
+      console.error('Failed to initialize Express app:', error);
+    }
+  }
 
-export default function handler(req, res) {
   if (initError || !appInstance) {
     return res.status(500).json({
       success: false,
@@ -21,5 +22,6 @@ export default function handler(req, res) {
       },
     });
   }
+
   return appInstance(req, res);
 }
