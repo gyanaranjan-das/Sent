@@ -5,10 +5,17 @@ import { emailRewriteService } from './email-rewrite.service.js';
 
 export const createEmailRewriteController = (service = emailRewriteService) => ({
   rewrite: asyncHandler(async (req, res) => {
-    const { subject, body, tone, length } = req.validatedBody;
-    logger.info('Rewriting email', { tone, length });
+    const { subject, body, tone, length, personaId, persona } = req.validatedBody;
+    logger.info('Rewriting email', { tone, length, hasPersona: Boolean(personaId || persona) });
 
-    const result = await service.rewriteEmail({ subject, body, tone, length });
+    const result = await service.rewriteEmail({
+      subject,
+      body,
+      tone,
+      length,
+      personaId,
+      persona,
+    });
 
     return sendSuccess(
       res,

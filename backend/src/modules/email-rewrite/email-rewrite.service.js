@@ -1,13 +1,17 @@
 import { aiService } from '../../ai/ai.service.js';
 import { promptBuilder } from '../../ai/prompt-builder.js';
+import { personasService } from '../../personas/personas.service.js';
 
-export const createEmailRewriteService = (ai = aiService) => ({
-  async rewriteEmail({ subject, body, tone, length }) {
+export const createEmailRewriteService = (ai = aiService, personas = personasService) => ({
+  async rewriteEmail({ subject, body, tone, length, personaId, persona }) {
+    const personaContext = personas.resolvePersonaContext({ personaId, persona });
+
     const { systemPrompt, userPrompt } = promptBuilder.buildRewritePrompt({
       subject,
       body,
       tone,
       length,
+      personaContext,
     });
 
     const result = await ai.generateStructuredEmail({

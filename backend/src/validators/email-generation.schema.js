@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { LENGTH_IDS, TONE_IDS } from '../constants/emailOptions.js';
+import { customPersonaSchema } from '../personas/schemas/persona.schema.js';
 import { sanitizeText } from '../utils/text-formatter.js';
 
 export const emailGenerationSchema = z
@@ -9,6 +10,8 @@ export const emailGenerationSchema = z
     tone: z.enum(TONE_IDS).default('professional'),
     length: z.enum(LENGTH_IDS).default('medium'),
     context: z.preprocess(sanitizeText, z.string().max(1500).optional().default('')),
+    personaId: z.preprocess(sanitizeText, z.string().max(100).optional()),
+    persona: customPersonaSchema.optional(),
   })
   .superRefine((data, ctx) => {
     const text = data.description || data.instructions || '';
@@ -25,4 +28,6 @@ export const emailGenerationSchema = z
     tone: data.tone,
     length: data.length,
     context: data.context,
+    personaId: data.personaId,
+    persona: data.persona,
   }));

@@ -5,10 +5,17 @@ import { emailGenerationService } from './email-generation.service.js';
 
 export const createEmailGenerationController = (service = emailGenerationService) => ({
   generate: asyncHandler(async (req, res) => {
-    const { description, tone, length, context } = req.validatedBody;
-    logger.info('Generating email', { tone, length });
+    const { description, tone, length, context, personaId, persona } = req.validatedBody;
+    logger.info('Generating email', { tone, length, hasPersona: Boolean(personaId || persona) });
 
-    const result = await service.generateEmail({ description, tone, length, context });
+    const result = await service.generateEmail({
+      description,
+      tone,
+      length,
+      context,
+      personaId,
+      persona,
+    });
 
     return sendSuccess(
       res,

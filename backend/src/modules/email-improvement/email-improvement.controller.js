@@ -5,8 +5,9 @@ import { emailImprovementService } from './email-improvement.service.js';
 
 export const createEmailImprovementController = (service = emailImprovementService) => ({
   improve: asyncHandler(async (req, res) => {
-    const { subject, body, mode, tone, length, instructions } = req.validatedBody;
-    logger.info('Improving email', { mode, tone });
+    const { subject, body, mode, tone, length, instructions, personaId, persona } =
+      req.validatedBody;
+    logger.info('Improving email', { mode, tone, hasPersona: Boolean(personaId || persona) });
 
     const result = await service.improveEmail({
       subject,
@@ -15,6 +16,8 @@ export const createEmailImprovementController = (service = emailImprovementServi
       tone,
       length,
       instructions,
+      personaId,
+      persona,
     });
 
     return sendSuccess(

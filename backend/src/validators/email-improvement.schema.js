@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { IMPROVEMENT_MODE_IDS, LENGTH_IDS, TONE_IDS } from '../constants/emailOptions.js';
+import { customPersonaSchema } from '../personas/schemas/persona.schema.js';
 import { sanitizeText } from '../utils/text-formatter.js';
 
 export const emailImprovementSchema = z.object({
@@ -15,4 +16,6 @@ export const emailImprovementSchema = z.object({
   mode: z.enum(IMPROVEMENT_MODE_IDS).default('polish'),
   length: z.enum(LENGTH_IDS).optional(),
   instructions: z.preprocess(sanitizeText, z.string().max(1000).optional().default('')),
+  personaId: z.preprocess(sanitizeText, z.string().max(100).optional()),
+  persona: customPersonaSchema.optional(),
 });

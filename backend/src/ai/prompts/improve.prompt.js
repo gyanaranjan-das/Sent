@@ -10,7 +10,15 @@ const MODE_PROMPT_MAP = {
   expand: getExpandPrompt,
 };
 
-export const buildImproveUserPrompt = ({ subject, body, mode, tone, length, instructions }) => {
+export const buildImproveUserPrompt = ({
+  subject,
+  body,
+  mode,
+  tone,
+  length,
+  instructions,
+  personaContext,
+}) => {
   const modeConfig = IMPROVEMENT_MODES[mode] || IMPROVEMENT_MODES.polish;
   const modeInstruction = MODE_PROMPT_MAP[mode] ? MODE_PROMPT_MAP[mode]() : modeConfig.instruction;
 
@@ -25,6 +33,9 @@ export const buildImproveUserPrompt = ({ subject, body, mode, tone, length, inst
   if (length && EMAIL_LENGTHS[length]) {
     const lengthConfig = EMAIL_LENGTHS[length];
     lines.push(`Target Length (${lengthConfig.label}): ${lengthConfig.instruction}`);
+  }
+  if (personaContext?.summary) {
+    lines.push(`Active Writing Persona Context:\n${personaContext.summary}`);
   }
   if (instructions) {
     lines.push(`Additional Improvement Instructions:\n"""\n${instructions}\n"""`);
