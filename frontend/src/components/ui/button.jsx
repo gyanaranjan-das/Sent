@@ -3,11 +3,11 @@ import { cn } from '../../lib/utils.js';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-[#88BDF2] to-[#BDDDFC] text-[#1D2935] shadow-lg shadow-[#1D2935]/30 hover:from-[#99C8F5] hover:to-[#CFE7FE]',
+    'bg-gradient-to-r from-[#D4DE95] to-[#BAC095] text-[#232615] shadow-lg shadow-[#232615]/30 hover:from-[#DCE5A6] hover:to-[#CBD1A8]',
   secondary:
-    'border border-[#6A89A7]/50 bg-[#43576A]/90 text-[#F4F8FD] hover:border-[#88BDF2]/70 hover:bg-[#6A89A7]/40',
-  light: 'bg-[#BDDDFC] text-[#1D2935] shadow-sm hover:bg-[#D4EAFE]',
-  ghost: 'text-[#BDDDFC] hover:bg-[#6A89A7]/30 hover:text-[#F4F8FD]',
+    'border border-[#636B2F]/50 bg-[#4E5526]/90 text-[#F7F9EE] hover:border-[#D4DE95]/70 hover:bg-[#636B2F]/40',
+  light: 'bg-[#BAC095] text-[#232615] shadow-sm hover:bg-[#CBD1A8]',
+  ghost: 'text-[#BAC095] hover:bg-[#636B2F]/30 hover:text-[#F7F9EE]',
 };
 
 const SIZE_CLASSES = {
@@ -23,7 +23,7 @@ export const Button = forwardRef(
         ref={ref}
         type={type}
         className={cn(
-          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#88BDF2]/60 disabled:cursor-not-allowed disabled:opacity-45',
+          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/60 disabled:cursor-not-allowed disabled:opacity-45',
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           className

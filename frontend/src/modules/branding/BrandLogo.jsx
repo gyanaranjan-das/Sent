@@ -16,17 +16,17 @@ export function BrandLogo({ size = 'md', showWordmark = true, className }) {
         alt="SENT folded S mark"
         className={cn(
           dims.img,
-          'animate-sent-float shrink-0 object-contain drop-shadow-[0_0_12px_rgba(136,189,242,0.45)] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3'
+          'animate-sent-float shrink-0 object-contain drop-shadow-[0_0_12px_rgba(212,222,149,0.45)] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3'
         )}
       />
       {showWordmark && (
         <span
           className={cn(
             dims.text,
-            'font-display font-extrabold text-[#F4F8FD] transition-all duration-300 group-hover:tracking-[0.2em]'
+            'font-display font-extrabold text-[#F7F9EE] transition-all duration-300 group-hover:tracking-[0.2em]'
           )}
         >
-          <span className="text-[#88BDF2] transition-colors duration-300 group-hover:text-[#BDDDFC]">
+          <span className="text-[#D4DE95] transition-colors duration-300 group-hover:text-[#BAC095]">
             E
           </span>
           NT

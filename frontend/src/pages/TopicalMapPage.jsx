@@ -10,14 +10,14 @@ export function TopicalMapPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
       <header>
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#88BDF2]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#D4DE95]">
           <Network className="h-4 w-4" />
           <span>Semantic SEO &amp; Product Architecture</span>
         </div>
-        <h1 className="mt-2 font-display text-3xl font-bold text-[#F4F8FD]">
+        <h1 className="mt-2 font-display text-3xl font-bold text-[#F7F9EE]">
           Topical Map, Info Gain Stacking &amp; ICP Keyword Research
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-[#BDDDFC]/85">
+        <p className="mt-2 max-w-3xl text-sm text-[#BAC095]/85">
           How SENT organizes its core email-writing capabilities into connected topic hubs,
           differentiated product value, and Ideal Customer Profile (ICP) search intents.
         </p>
@@ -25,32 +25,32 @@ export function TopicalMapPage() {
 
       {/* 1. Topical Map */}
       <section className="space-y-4">
-        <h2 className="font-display text-xl font-bold text-[#F4F8FD]">
+        <h2 className="font-display text-xl font-bold text-[#F7F9EE]">
           1. Topical Pillar &amp; Cluster Map
         </h2>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {TOPICAL_PILLARS.map((pillar) => (
             <div
               key={pillar.id}
-              className="flex flex-col rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 p-5"
+              className="flex flex-col rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-base font-semibold text-[#F4F8FD]">
+                  <h3 className="font-display text-base font-semibold text-[#F7F9EE]">
                     {pillar.pillar}
                   </h3>
-                  <p className="mt-1 text-xs text-[#BDDDFC]/80">{pillar.summary}</p>
+                  <p className="mt-1 text-xs text-[#BAC095]/80">{pillar.summary}</p>
                 </div>
                 <Link
                   to={pillar.hubRoute}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#88BDF2] px-2.5 py-1 text-[11px] font-semibold text-[#1D2935] hover:bg-[#BDDDFC]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#D4DE95] px-2.5 py-1 text-[11px] font-semibold text-[#232615] hover:bg-[#BAC095]"
                 >
                   Open Hub
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
 
-              <ul className="mt-4 space-y-2 border-t border-[#6A89A7]/30 pt-3">
+              <ul className="mt-4 space-y-2 border-t border-[#636B2F]/30 pt-3">
                 {pillar.clusters.map((cluster) => (
                   <li
                     key={cluster.topic}
@@ -58,11 +58,11 @@ export function TopicalMapPage() {
                   >
                     <Link
                       to={cluster.target}
-                      className="font-medium text-[#BDDDFC] hover:text-[#F4F8FD] hover:underline"
+                      className="font-medium text-[#BAC095] hover:text-[#F7F9EE] hover:underline"
                     >
                       {cluster.topic}
                     </Link>
-                    <span className="rounded bg-[#2C3A47] px-2 py-0.5 text-[10px] text-[#88BDF2]">
+                    <span className="rounded bg-[#31351F] px-2 py-0.5 text-[10px] text-[#D4DE95]">
                       {cluster.intent}
                     </span>
                   </li>
@@ -76,12 +76,12 @@ export function TopicalMapPage() {
       {/* 2. Info Gain Stacking */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-[#88BDF2]" />
-          <h2 className="font-display text-xl font-bold text-[#F4F8FD]">
+          <Layers className="h-5 w-5 text-[#D4DE95]" />
+          <h2 className="font-display text-xl font-bold text-[#F7F9EE]">
             2. Information Gain Stacking
           </h2>
         </div>
-        <p className="text-xs text-[#BDDDFC]/80">
+        <p className="text-xs text-[#BAC095]/80">
           Architectural differentiators that give SENT measurable utility beyond generic chat
           prompts:
         </p>
@@ -89,10 +89,10 @@ export function TopicalMapPage() {
           {INFO_GAIN_STACK.map((item) => (
             <div
               key={item.layer}
-              className="rounded-2xl border border-[#6A89A7]/40 bg-[#2C3A47]/70 p-4"
+              className="rounded-2xl border border-[#636B2F]/40 bg-[#31351F]/70 p-4"
             >
-              <div className="text-xs font-bold text-[#88BDF2]">{item.layer}</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#BDDDFC]/90">{item.detail}</p>
+              <div className="text-xs font-bold text-[#D4DE95]">{item.layer}</div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#BAC095]/90">{item.detail}</p>
             </div>
           ))}
         </div>
@@ -101,14 +101,14 @@ export function TopicalMapPage() {
       {/* 3. ICP Keyword Research */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Target className="h-5 w-5 text-[#88BDF2]" />
-          <h2 className="font-display text-xl font-bold text-[#F4F8FD]">
+          <Target className="h-5 w-5 text-[#D4DE95]" />
+          <h2 className="font-display text-xl font-bold text-[#F7F9EE]">
             3. ICP Keyword Research Matrix
           </h2>
         </div>
-        <div className="overflow-x-auto rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15">
+        <div className="overflow-x-auto rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15">
           <table className="w-full min-w-[680px] text-left text-xs">
-            <thead className="border-b border-[#6A89A7]/35 bg-[#2C3A47]/80 text-[11px] uppercase tracking-wider text-[#BDDDFC]">
+            <thead className="border-b border-[#636B2F]/35 bg-[#31351F]/80 text-[11px] uppercase tracking-wider text-[#BAC095]">
               <tr>
                 <th className="px-4 py-3">ICP Segment</th>
                 <th className="px-4 py-3">Core Pain Point</th>
@@ -117,30 +117,30 @@ export function TopicalMapPage() {
                 <th className="px-4 py-3">Target Hub</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#6A89A7]/25">
+            <tbody className="divide-y divide-[#636B2F]/25">
               {ICP_KEYWORD_RESEARCH.map((row) => (
-                <tr key={row.icp} className="hover:bg-[#6A89A7]/15">
-                  <td className="px-4 py-3 font-semibold text-[#F4F8FD]">{row.icp}</td>
-                  <td className="px-4 py-3 text-[#BDDDFC]/85">{row.painPoint}</td>
+                <tr key={row.icp} className="hover:bg-[#636B2F]/15">
+                  <td className="px-4 py-3 font-semibold text-[#F7F9EE]">{row.icp}</td>
+                  <td className="px-4 py-3 text-[#BAC095]/85">{row.painPoint}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1">
                       {row.primaryKeywords.map((kw) => (
                         <span
                           key={kw}
-                          className="rounded bg-[#2C3A47] px-2 py-0.5 text-[11px] text-[#88BDF2]"
+                          className="rounded bg-[#31351F] px-2 py-0.5 text-[11px] text-[#D4DE95]"
                         >
                           {kw}
                         </span>
                       ))}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-[#BDDDFC]/80">
+                  <td className="px-4 py-3 text-[#BAC095]/80">
                     {row.secondaryKeywords.join(', ')}
                   </td>
                   <td className="px-4 py-3">
                     <Link
                       to={row.recommendedRoute}
-                      className="font-semibold text-[#88BDF2] hover:underline"
+                      className="font-semibold text-[#D4DE95] hover:underline"
                     >
                       {row.recommendedRoute}
                     </Link>

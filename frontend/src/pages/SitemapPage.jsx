@@ -5,14 +5,14 @@ import { SITEMAP_GROUPS } from '../data/seoArchitecture.js';
 export function SitemapPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#88BDF2]">
+      <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#D4DE95]">
         <Map className="h-4 w-4" />
         <span>HTML Sitemap</span>
       </div>
-      <h1 className="mt-2 font-display text-3xl font-bold text-[#F4F8FD]">
+      <h1 className="mt-2 font-display text-3xl font-bold text-[#F7F9EE]">
         SENT Site Directory
       </h1>
-      <p className="mt-2 max-w-2xl text-sm text-[#BDDDFC]/85">
+      <p className="mt-2 max-w-2xl text-sm text-[#BAC095]/85">
         Complete human-navigable index of SENT workspace tools, topical architecture, AI
         information, and machine-readable entity maps.
       </p>
@@ -21,10 +21,10 @@ export function SitemapPage() {
         {SITEMAP_GROUPS.map((group) => (
           <section
             key={group.title}
-            className="rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 p-6"
+            className="rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-6"
           >
-            <h2 className="font-display text-base font-semibold text-[#F4F8FD]">{group.title}</h2>
-            <ul className="mt-4 divide-y divide-[#6A89A7]/25">
+            <h2 className="font-display text-base font-semibold text-[#F7F9EE]">{group.title}</h2>
+            <ul className="mt-4 divide-y divide-[#636B2F]/25">
               {group.links.map((item) => (
                 <li
                   key={item.path}
@@ -34,7 +34,7 @@ export function SitemapPage() {
                     {item.external ? (
                       <a
                         href={item.path}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#88BDF2] hover:text-[#BDDDFC]"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D4DE95] hover:text-[#BAC095]"
                       >
                         {item.label}
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -42,15 +42,15 @@ export function SitemapPage() {
                     ) : (
                       <Link
                         to={item.path}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#88BDF2] hover:text-[#BDDDFC]"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D4DE95] hover:text-[#BAC095]"
                       >
                         {item.label}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     )}
-                    <p className="mt-0.5 text-xs text-[#BDDDFC]/80">{item.description}</p>
+                    <p className="mt-0.5 text-xs text-[#BAC095]/80">{item.description}</p>
                   </div>
-                  <code className="self-start rounded-md bg-[#2C3A47] px-2 py-1 text-[11px] text-[#BDDDFC] sm:self-center">
+                  <code className="self-start rounded-md bg-[#31351F] px-2 py-1 text-[11px] text-[#BAC095] sm:self-center">
                     {item.path}
                   </code>
                 </li>

@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
-/* Stormy Morning — 60-30-10 Color System */
+/* Mossy Hollow — 60-30-10 Color System */
 :root {
   /* 60% Dominant */
-  --sent-bg: #384959;
-  --sent-bg-deep: #2C3A47;
+  --sent-bg: #3D4127;
+  --sent-bg-deep: #31351F;
 
   /* 30% Secondary */
-  --sent-secondary: #6A89A7;
-  --sent-surface: #43576A;
-  --sent-elevated: #4E667D;
-  --sent-border: rgba(189, 221, 252, 0.22);
+  --sent-secondary: #636B2F;
+  --sent-surface: #4E5526;
+  --sent-elevated: #636B2F;
+  --sent-border: rgba(186, 192, 149, 0.22);
 
   /* 10% Accent */
-  --sent-accent: #88BDF2;
-  --sent-accent-soft: #BDDDFC;
+  --sent-accent: #D4DE95;
+  --sent-accent-soft: #BAC095;
 
   /* Typography & Feedback */
-  --sent-text: #F4F8FD;
-  --sent-text-muted: #BDDDFC;
+  --sent-text: #F7F9EE;
+  --sent-text-muted: #BAC095;
   --sent-success: #34D399;
   --sent-error: #FDA4AF;
 }
