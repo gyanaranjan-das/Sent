@@ -27,4 +27,8 @@ export function TabsTrigger({ className, ...props }) {
   );
 }
 
-export const TabsContent = TabsPrimitive.Content;
+export function TabsContent({ className, ...props }) {
+  return (
+    <TabsPrimitive.Content className={cn('animate-fade-in', className)} {...props} />
+  );
+}

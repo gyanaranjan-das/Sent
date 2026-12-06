@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/feedback/ErrorBoundary.jsx';
 import { Footer } from './components/layout/Footer.jsx';
 import { Navbar } from './components/layout/Navbar.jsx';
@@ -39,6 +39,8 @@ function RouteFallback() {
 
 function AppShell() {
   const [health, setHealth] = useState(null);
+  const { pathname } = useLocation();
+  const routeGroup = pathname.startsWith('/app') ? '/app' : pathname;
 
   useEffect(() => {
     let mounted = true;
@@ -60,18 +62,20 @@ function AppShell() {
       <Navbar health={health} />
       <div className="flex-1">
         <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/app" element={<Navigate to="/app/write" replace />} />
-            <Route path="/app/:mode" element={<DashboardPage health={health} />} />
-            <Route path="/workspace" element={<Navigate to="/app/write" replace />} />
-            <Route path="/dashboard" element={<Navigate to="/app/write" replace />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/sitemap" element={<SitemapPage />} />
-            <Route path="/topical-map" element={<TopicalMapPage />} />
-            <Route path="/ai-info" element={<AiInfoPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <div key={routeGroup} className="animate-page-enter">
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/app" element={<Navigate to="/app/write" replace />} />
+              <Route path="/app/:mode" element={<DashboardPage health={health} />} />
+              <Route path="/workspace" element={<Navigate to="/app/write" replace />} />
+              <Route path="/dashboard" element={<Navigate to="/app/write" replace />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/sitemap" element={<SitemapPage />} />
+              <Route path="/topical-map" element={<TopicalMapPage />} />
+              <Route path="/ai-info" element={<AiInfoPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </div>
         </Suspense>
       </div>
       <Footer />

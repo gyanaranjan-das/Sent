@@ -22,7 +22,7 @@ export const Button = forwardRef(
         ref={ref}
         type={type}
         className={cn(
-          'inline-flex items-center justify-center gap-2 font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60 disabled:cursor-not-allowed disabled:opacity-45',
+          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60 disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100',
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           className

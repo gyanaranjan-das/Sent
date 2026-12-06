@@ -241,19 +241,21 @@ export function DashboardPage({ health }) {
         <WorkspaceSidebar activeMode={activeMode} onModeChange={handleModeChange} />
 
         {activeMode === 'personas' ? (
-          <PersonasPage
-            officialPersonas={officialPersonas}
-            customPersonas={customPersonas}
-            selectedPersonaId={selectedPersonaId}
-            onSelectPersona={setSelectedPersonaId}
-            onCreateCustom={createCustomPersona}
-            onUpdateCustom={updateCustomPersona}
-            onDeleteCustom={deleteCustomPersona}
-            onSubmitRequest={submitPersonaRequest}
-          />
+          <div key="personas" className="animate-fade-in flex-1">
+            <PersonasPage
+              officialPersonas={officialPersonas}
+              customPersonas={customPersonas}
+              selectedPersonaId={selectedPersonaId}
+              onSelectPersona={setSelectedPersonaId}
+              onCreateCustom={createCustomPersona}
+              onUpdateCustom={updateCustomPersona}
+              onDeleteCustom={deleteCustomPersona}
+              onSubmitRequest={submitPersonaRequest}
+            />
+          </div>
         ) : (
           <div className="grid flex-1 grid-cols-1 gap-6 xl:grid-cols-12">
-            <div className="xl:col-span-5">
+            <div key={activeMode} className="animate-fade-in xl:col-span-5">
               <ComposePanel
                 activeMode={activeMode}
                 officialPersonas={officialPersonas}

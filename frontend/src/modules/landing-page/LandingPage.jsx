@@ -13,6 +13,7 @@ import {
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/button.jsx';
+import { Reveal } from '../../components/ui/reveal.jsx';
 import { BrandLogo } from '../branding/BrandLogo.jsx';
 
 const PREVIEW_TONES = {
@@ -207,12 +208,12 @@ export function LandingPage() {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-3">
-                <div className="rounded-xl border border-[#262D38]/40 bg-[#0B0E13]/85 px-3.5 py-2.5 text-xs">
-                  <span className="font-semibold text-[#94A3B8]/75">Subject: </span>
+              <div key={previewTone} className="animate-fade-in mt-4 space-y-3">
+                <div className="rounded-xl border border-[#262D38] bg-[#0B0E13] px-3.5 py-2.5 text-xs">
+                  <span className="font-semibold text-[#94A3B8]">Subject: </span>
                   <span className="font-medium text-[#F0F4F8]">{activePreview.subject}</span>
                 </div>
-                <div className="whitespace-pre-wrap rounded-xl border border-[#262D38]/40 bg-[#0B0E13]/85 p-4 text-xs leading-relaxed text-[#F0F4F8]/95">
+                <div className="whitespace-pre-wrap rounded-xl border border-[#262D38] bg-[#0B0E13] p-4 text-xs leading-relaxed text-[#F0F4F8]/95">
                   {activePreview.body}
                 </div>
               </div>
@@ -234,20 +235,21 @@ export function LandingPage() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, route, description }) => (
-              <Link
-                key={title}
-                to={route}
-                className="group rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5 transition hover:border-[#3B82F6]/70 hover:bg-[#262D38]/25"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#3B82F6]">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <h3 className="mt-3 font-display text-sm font-semibold text-[#F0F4F8] group-hover:text-[#94A3B8]">
-                  {title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]/80">{description}</p>
-              </Link>
+            {FEATURES.map(({ icon: Icon, title, route, description }, idx) => (
+              <Reveal key={title} delay={idx * 45}>
+                <Link
+                  to={route}
+                  className="group block h-full rounded-2xl border border-[#262D38] bg-[#161B22] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3B82F6]/70 hover:bg-[#1E242E]"
+                >
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B82F6]/15 text-[#60A5FA] transition-transform duration-200 group-hover:scale-105">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <h3 className="mt-3 font-display text-sm font-semibold text-[#F0F4F8] group-hover:text-[#60A5FA]">
+                    {title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{description}</p>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -258,19 +260,18 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">How SENT Works</h2>
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5"
-              >
-                <span className="text-xs font-bold tracking-wider text-[#3B82F6]">
-                  STEP {item.step}
-                </span>
-                <h3 className="mt-2 font-display text-base font-semibold text-[#F0F4F8]">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]/80">{item.text}</p>
-              </div>
+            {STEPS.map((item, idx) => (
+              <Reveal key={item.step} delay={idx * 60}>
+                <div className="h-full rounded-2xl border border-[#262D38] bg-[#161B22] p-5 transition-colors duration-200 hover:border-[#364050]">
+                  <span className="text-xs font-bold tracking-wider text-[#60A5FA]">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="mt-2 font-display text-base font-semibold text-[#F0F4F8]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{item.text}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
 
@@ -318,7 +319,7 @@ export function LandingPage() {
                         />
                       </button>
                       {isOpen && (
-                        <div className="border-t border-[#262D38]/30 px-4 py-3 text-xs leading-relaxed text-[#94A3B8]/85">
+                        <div className="animate-fade-in border-t border-[#262D38] px-4 py-3 text-xs leading-relaxed text-[#94A3B8]">
                           {faq.a}
                         </div>
                       )}

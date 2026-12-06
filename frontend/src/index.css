@@ -2,26 +2,23 @@
 
 /* SENT — High-Contrast Neutral Slate + Crisp Blue (60-30-10) */
 :root {
-  /* 60% Dominant */
   --sent-bg: #0E1116;
   --sent-bg-deep: #0B0E13;
-
-  /* 30% Secondary */
   --sent-surface: #161B22;
   --sent-elevated: #1E242E;
   --sent-border: #262D38;
-
-  /* 10% Accent (aligned with S mark) */
   --sent-accent: #3B82F6;
   --sent-accent-hover: #2563EB;
   --sent-accent-soft: #60A5FA;
-
-  /* Typography & Feedback */
   --sent-text: #F0F4F8;
   --sent-text-muted: #94A3B8;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--sent-bg);
@@ -49,4 +46,63 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #3B82F6;
+}
+
+@keyframes sent-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sent-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sent-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: sent-page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: sent-fade-in 180ms ease-out both;
+}
+
+.animate-dialog-in {
+  animation: sent-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-page-enter,
+  .animate-fade-in,
+  .animate-dialog-in {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
