@@ -1,7 +1,16 @@
 import axios from 'axios';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'http://localhost:5000/api/v1';
+const normalizeBaseUrl = (raw) => {
+  const trimmed = (raw || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return 'http://localhost:5000/api/v1';
+  const withScheme =
+    /^https?:\/\//i.test(trimmed) || trimmed.startsWith('/')
+      ? trimmed
+      : `https://${trimmed}`;
+  return withScheme.endsWith('/api/v1') ? withScheme : `${withScheme}/api/v1`;
+};
+
+const API_BASE_URL = normalizeBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 export class ApiError extends Error {
   constructor(message, status = 0, code = 'API_ERROR', details = null) {

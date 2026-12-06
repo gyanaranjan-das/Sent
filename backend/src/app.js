@@ -8,6 +8,7 @@ import { createApiV1Router } from './routes/index.routes.js';
 
 export const createApp = (routerOverrides = undefined) => {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(helmet());
   app.use(cors(corsOptions));
