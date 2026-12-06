@@ -136,12 +136,7 @@ export function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#3B82F6]/40 bg-[#262D38]/25 px-3.5 py-1.5 text-xs font-medium text-[#94A3B8]">
-              <BrandLogo size="sm" showWordmark={false} />
-              <span>AI Email Assistant</span>
-            </div>
-
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-[#F0F4F8] sm:text-5xl">
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#F0F4F8] sm:text-5xl">
               Write emails that{' '}
               <span className="bg-gradient-to-r from-[#94A3B8] to-[#3B82F6] bg-clip-text text-transparent">
                 sound like you.
