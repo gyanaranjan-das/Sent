@@ -53,15 +53,30 @@ export function AboutPage() {
         {FEATURES.map(({ icon: Icon, title, description }) => (
           <div
             key={title}
-            className="rounded-2xl border border-zinc-800/90 bg-zinc-900/50 p-5 shadow-lg"
+            className="rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 p-5 shadow-lg"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#88BDF2]/20 text-[#88BDF2]">
               <Icon className="h-4 w-4" />
             </div>
-            <h2 className="mt-3 font-display text-sm font-semibold text-zinc-100">{title}</h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{description}</p>
+            <h2 className="mt-3 font-display text-sm font-semibold text-[#F4F8FD]">{title}</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#BDDDFC]/85">{description}</p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap gap-3 text-xs">
+        <Link to="/app/personas" className="text-[#88BDF2] hover:underline">
+          Explore AI Personas →
+        </Link>
+        <Link to="/topical-map" className="text-[#88BDF2] hover:underline">
+          View Topical Map &amp; ICP Keywords →
+        </Link>
+        <Link to="/ai-info" className="text-[#88BDF2] hover:underline">
+          Read AI Info →
+        </Link>
+        <Link to="/sitemap" className="text-[#88BDF2] hover:underline">
+          HTML Sitemap →
+        </Link>
       </div>
     </main>
   );

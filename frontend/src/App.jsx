@@ -8,7 +8,10 @@ import { TooltipProvider } from './components/ui/tooltip.jsx';
 import { DashboardPage } from './modules/dashboard/DashboardPage.jsx';
 import { LandingPage } from './modules/landing-page/LandingPage.jsx';
 import { AboutPage } from './pages/AboutPage.jsx';
+import { AiInfoPage } from './pages/AiInfoPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
+import { SitemapPage } from './pages/SitemapPage.jsx';
+import { TopicalMapPage } from './pages/TopicalMapPage.jsx';
 import { healthService } from './services/healthService.js';
 
 function AppShell() {
@@ -44,6 +47,9 @@ function AppShell() {
           <Route path="/workspace" element={<Navigate to="/app/write" replace />} />
           <Route path="/dashboard" element={<Navigate to="/app/write" replace />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/sitemap" element={<SitemapPage />} />
+          <Route path="/topical-map" element={<TopicalMapPage />} />
+          <Route path="/ai-info" element={<AiInfoPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>

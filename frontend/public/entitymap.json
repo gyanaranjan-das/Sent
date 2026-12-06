@@ -1,0 +1,108 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "#sent-app",
+      "name": "SENT",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "AI-Powered Email Writing & Communication Assistant",
+      "operatingSystem": "Web",
+      "description": "SENT is a full-stack AI email writing and communication assistant that transforms short natural-language descriptions or rough drafts into structured, grammatically accurate, tone-controlled emails.",
+      "slogan": "Describe it. Refine it. Send it.",
+      "featureList": [
+        "Natural-language AI email generation",
+        "Five writing tones: Formal, Friendly, Concise, Professional, Persuasive",
+        "Three email lengths: Short, Medium, Detailed",
+        "AI email improvement and grammar correction",
+        "AI email rewriting and tone transformation",
+        "12 built-in writing personas plus Custom Persona Builder",
+        "Interactive subject and body editor with baseline preservation",
+        "One-click plain-text clipboard export",
+        "Explicit user-confirmed email delivery via Resend API"
+      ],
+      "softwareRequirements": "Modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "#sent-website",
+      "name": "SENT",
+      "url": "/",
+      "hasPart": [
+        { "@id": "#page-home" },
+        { "@id": "#page-write" },
+        { "@id": "#page-improve" },
+        { "@id": "#page-rewrite" },
+        { "@id": "#page-personas" },
+        { "@id": "#page-topical-map" },
+        { "@id": "#page-ai-info" },
+        { "@id": "#page-sitemap" },
+        { "@id": "#page-about" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-home",
+      "url": "/",
+      "name": "SENT — AI Email Writing & Communication Assistant",
+      "about": { "@id": "#sent-app" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-write",
+      "url": "/app/write",
+      "name": "Write Email — AI Email Generator",
+      "about": { "@id": "#sent-app" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-improve",
+      "url": "/app/improve",
+      "name": "Improve Email — Grammar & Clarity Refiner",
+      "about": { "@id": "#sent-app" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-rewrite",
+      "url": "/app/rewrite",
+      "name": "Rewrite Email — Tone & Length Transformer",
+      "about": { "@id": "#sent-app" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-personas",
+      "url": "/app/personas",
+      "name": "AI Persona Management — Library, Custom Builder & Requests",
+      "about": { "@id": "#sent-app" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-topical-map",
+      "url": "/topical-map",
+      "name": "SENT Topical Map, Info Gain Stacking & ICP Keyword Research"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-ai-info",
+      "url": "/ai-info",
+      "name": "SENT AI Info & Machine-Readable Product Facts"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-sitemap",
+      "url": "/sitemap",
+      "name": "SENT HTML Sitemap"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#page-about",
+      "url": "/about",
+      "name": "About SENT"
+    }
+  ]
+}

@@ -10,16 +10,28 @@ export function Footer() {
           <span>SENT — AI-Powered Email Writing Assistant. Describe it. Refine it. Send it.</span>
         </div>
 
-        <div className="flex items-center gap-5">
-          <Link to="/" className="transition hover:text-zinc-200">
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link to="/" className="transition hover:text-[#F4F8FD]">
             Home
           </Link>
-          <Link to="/app/write" className="transition hover:text-zinc-200">
-            Workspace
+          <Link to="/app/write" className="transition hover:text-[#F4F8FD]">
+            Write
           </Link>
-          <Link to="/about" className="transition hover:text-zinc-200">
-            About
+          <Link to="/app/personas" className="transition hover:text-[#F4F8FD]">
+            Personas
           </Link>
+          <Link to="/topical-map" className="transition hover:text-[#F4F8FD]">
+            Topical Map
+          </Link>
+          <Link to="/ai-info" className="transition hover:text-[#F4F8FD]">
+            AI Info
+          </Link>
+          <Link to="/sitemap" className="transition hover:text-[#F4F8FD]">
+            HTML Sitemap
+          </Link>
+          <a href="/entitymap.json" className="transition hover:text-[#F4F8FD]">
+            Entity Map
+          </a>
         </div>
       </div>
     </footer>

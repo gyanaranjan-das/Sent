@@ -7,6 +7,9 @@ import { EMAIL_LENGTHS, WRITING_TONES } from '../src/constants/emailOptions.js';
 import { DashboardPage } from '../src/modules/dashboard/DashboardPage.jsx';
 import { LengthSelector } from '../src/modules/length-control/LengthSelector.jsx';
 import { ToneSelector } from '../src/modules/tone-selection/ToneSelector.jsx';
+import { AiInfoPage } from '../src/pages/AiInfoPage.jsx';
+import { SitemapPage } from '../src/pages/SitemapPage.jsx';
+import { TopicalMapPage } from '../src/pages/TopicalMapPage.jsx';
 import {
   formatFullEmail,
   generateFormSchema,
@@ -99,5 +102,19 @@ describe('Workspace & Landing Page UI', () => {
     expect(screen.getByRole('button', { name: /Generate Email/i })).toBeDisabled();
     expect(screen.getByLabelText('Subject')).toBeInTheDocument();
     expect(screen.getByLabelText('Email Body')).toBeInTheDocument();
+  });
+
+  it('renders HTML Sitemap, Topical Map (with Info Gain & ICP Keywords), and AI Info pages', () => {
+    render(
+      <MemoryRouter>
+        <SitemapPage />
+        <TopicalMapPage />
+        <AiInfoPage />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('SENT Site Directory')).toBeInTheDocument();
+    expect(screen.getByText(/Topical Map, Info Gain Stacking/i)).toBeInTheDocument();
+    expect(screen.getByText(/ICP Keyword Research Matrix/i)).toBeInTheDocument();
+    expect(screen.getByText(/SENT — Canonical Product & AI Facts/i)).toBeInTheDocument();
   });
 });

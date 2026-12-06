@@ -37,36 +37,42 @@ const FEATURES = [
   {
     icon: Sparkles,
     title: 'AI Email Generation',
+    route: '/app/write',
     description:
       'Describe what you need in plain language and get a structured subject, greeting, body, and sign-off.',
   },
   {
     icon: Sliders,
     title: 'Multiple Writing Tones',
+    route: '/app/personas',
     description:
-      'Choose Formal, Friendly, Concise, Professional, or Persuasive styles with Short, Medium, or Detailed length.',
+      'Choose Formal, Friendly, Concise, Professional, or Persuasive styles—or pair with 12+ AI Personas.',
   },
   {
     icon: Wand2,
     title: 'Email Improvement',
+    route: '/app/improve',
     description:
       'Paste rough drafts to elevate phrasing, clarity, and structure while preserving your original intent.',
   },
   {
     icon: SpellCheck,
     title: 'Grammar Correction',
+    route: '/app/improve',
     description:
       'Eliminate spelling, punctuation, and grammatical mistakes automatically without changing your meaning.',
   },
   {
     icon: RefreshCw,
     title: 'Smart Rewriting',
+    route: '/app/rewrite',
     description:
       'Transform informal notes into polished business emails, or shorten and expand drafts on demand.',
   },
   {
     icon: Send,
     title: 'Email Delivery',
+    route: '/app/write',
     description:
       'Copy formatted plain text in one click or explicitly send your approved draft through Resend.',
   },
@@ -228,17 +234,20 @@ export function LandingPage() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, description }) => (
-              <div
+            {FEATURES.map(({ icon: Icon, title, route, description }) => (
+              <Link
                 key={title}
-                className="rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 p-5 transition hover:border-[#88BDF2]/70 hover:bg-[#6A89A7]/25"
+                to={route}
+                className="group rounded-2xl border border-[#6A89A7]/40 bg-[#6A89A7]/15 p-5 transition hover:border-[#88BDF2]/70 hover:bg-[#6A89A7]/25"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#88BDF2]/20 text-[#88BDF2]">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="mt-3 font-display text-sm font-semibold text-[#F4F8FD]">{title}</h3>
+                <h3 className="mt-3 font-display text-sm font-semibold text-[#F4F8FD] group-hover:text-[#BDDDFC]">
+                  {title}
+                </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#BDDDFC]/80">{description}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
