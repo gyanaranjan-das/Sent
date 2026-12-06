@@ -2,26 +2,35 @@
 
 **Describe it. Refine it. Send it.**
 
-SENT is a full-stack MVP web application for AI-assisted email generation, rewriting, grammar/clarity refinement, editing, copying, and optional delivery via Resend.
+SENT is an open-source, self-hostable AI email-writing assistant built with React, Vite, Node.js, Express, Groq, and Resend. It transforms short natural-language descriptions or rough drafts into structured, grammatically accurate, tone-controlled emails—without the bloat of a full email client or mandatory database.
 
-## Project Structure
+## Key Capabilities
 
-- `backend/` — Node.js + Express REST API (`/api/v1`) with Groq LLM integration and Resend email delivery.
-- `frontend/` — React + Vite + Tailwind CSS composition studio.
+- **AI Email Generation (`/app/write`):** Turn brief descriptions and optional context into complete subject lines and email bodies.
+- **5 Writing Tones & 3 Lengths:** `Formal`, `Friendly`, `Concise`, `Professional`, `Persuasive` × `Short`, `Medium`, `Detailed`.
+- **Draft Improvement & Rewriting (`/app/improve`, `/app/rewrite`):** Fix grammar/clarity, shorten, expand, or transform tone while comparing against your original draft.
+- **AI Persona Management (`/app/personas`):** 12 built-in roles (CEO, Hiring Manager, Professor, Technical PM, etc.), a Custom Persona Builder, and a Persona Request workflow.
+- **Interactive Editor & Export:** Separated AI baseline vs. editable draft state, one-click clipboard copy, and optional explicit delivery via **Resend**.
+
+## Tech Stack
+
+- **Frontend:** React 19, Vite, Tailwind CSS, Radix UI, Lucide React, Axios, React Router, React Hot Toast, Zod
+- **Backend:** Node.js (ES Modules), Express.js, Zod, Groq SDK, Resend SDK, Helmet, CORS, Express Rate Limit, Pino
+- **Testing:** Vitest, Supertest, React Testing Library
 
 ## Quick Start
 
-### 1. Backend Setup
+### 1. Clone & Configure Backend
 
 ```bash
 cd backend
 npm install
 cp .env.example .env
-# Add your GROQ_API_KEY, GROQ_MODEL, RESEND_API_KEY, and RESEND_FROM_EMAIL
+# Add GROQ_API_KEY (and optionally RESEND_API_KEY + RESEND_FROM_EMAIL)
 npm run dev
 ```
 
-### 2. Frontend Setup
+### 2. Configure & Start Frontend
 
 ```bash
 cd frontend
@@ -32,19 +41,27 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
-## API Endpoints (`/api/v1`)
+## Documentation
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/health` | Server health & capability status |
-| `POST` | `/emails/generate` | Generate a new email from natural-language instructions |
-| `POST` | `/emails/improve` | Improve grammar, clarity, length, or polish of an existing draft |
-| `POST` | `/emails/rewrite` | Rewrite an email using a selected tone and length |
-| `POST` | `/emails/send` | Send an email explicitly via Resend |
+- [Architecture Overview](docs/architecture.md)
+- [AI Provider & Prompt Architecture](docs/ai-architecture.md)
+- [Persona Management System](docs/persona-system.md)
+- [REST API Reference](docs/api-reference.md)
+- [Development Guide](docs/development-guide.md)
+- [Self-Hosting Guide](docs/self-hosting.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
 
-## Running Backend Tests
+## Running Tests & Linters
 
 ```bash
-cd backend
-npm test
+# Backend (15 Vitest + Supertest tests)
+cd backend && npm test && npm run lint
+
+# Frontend (6 Vitest + React Testing Library tests & production build)
+cd frontend && npm test && npm run lint && npm run build
 ```
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a Pull Request.

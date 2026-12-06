@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new capability or enhancement for SENT
+title: "[Feature]: "
+labels: ["feature request", "enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or pain point does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: MVP Alignment
+      options:
+        - label: This keeps SENT database-free and aligned with its focused email-writing scope.

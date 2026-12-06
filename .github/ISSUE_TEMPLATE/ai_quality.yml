@@ -1,0 +1,26 @@
+name: AI Quality Issue
+description: Report prompt quality, tone mismatch, or hallucination issues
+title: "[AI Quality]: "
+labels: ["ai"]
+body:
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Operation
+      options:
+        - Generate Email
+        - Improve Email
+        - Rewrite Email
+    validations:
+      required: true
+  - type: input
+    id: parameters
+    attributes:
+      label: Tone, Length, and Persona used
+  - type: textarea
+    id: issue
+    attributes:
+      label: Describe the output quality issue
+      description: Do not include sensitive personal emails or API keys.
+    validations:
+      required: true

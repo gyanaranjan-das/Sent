@@ -1,0 +1,29 @@
+name: Persona Contribution Proposal
+description: Propose a new official built-in persona for SENT
+title: "[Persona]: "
+labels: ["persona", "enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Persona Name
+      placeholder: e.g. Real Estate Consultant
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Role
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Communication Behavior
+    validations:
+      required: true
+  - type: input
+    id: style_tone
+    attributes:
+      label: Recommended Writing Style & Default Tone
+      placeholder: e.g. structured / professional
