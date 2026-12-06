@@ -404,63 +404,77 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* FAQ + Final CTA */}
-      <section id="faq" className="border-t border-[#262D38]/35 bg-[#0B0E13]/45 py-16">
+      {/* FAQ */}
+      <section id="faq" className="border-t border-[#262D38] bg-[#0B0E13] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-4">
               <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">
                 Frequently Asked Questions
               </h2>
-              <div className="mt-6 space-y-2.5">
-                {FAQS.map((faq, idx) => {
-                  const isOpen = openFaqIndex === idx;
-                  return (
-                    <div
-                      key={faq.q}
-                      className="rounded-xl border border-[#262D38]/40 bg-[#0E1116]/80"
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                        className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-[#F0F4F8]"
-                      >
-                        <span>{faq.q}</span>
-                        <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${isOpen ? 'rotate-180 text-[#3B82F6]' : ''
-                            }`}
-                        />
-                      </button>
-                      {isOpen && (
-                        <div className="animate-fade-in border-t border-[#262D38] px-4 py-3 text-xs leading-relaxed text-[#94A3B8]">
-                          {faq.a}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
+                Clear answers about how SENT works, what it stores, and how email delivery is
+                controlled.
+              </p>
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-[#3B82F6]/45 bg-gradient-to-br from-[#262D38]/30 to-[#3B82F6]/15 p-8 lg:col-span-5">
-              <BrandLogo size="lg" />
-              <h3 className="mt-4 font-display text-xl font-bold text-[#F0F4F8]">
-                Your next email starts with a thought.
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]/90">
-                Let SENT turn that thought into a message worth sending—no account required.
-              </p>
-              <div className="mt-6">
-                <Link to="/app/write">
-                  <Button variant="primary" size="lg" className="w-full sm:w-auto">
-                    Start Writing
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              </div>
+            <div className="space-y-2.5 lg:col-span-8">
+              {FAQS.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className={`rounded-xl border transition-colors duration-200 ${
+                      isOpen
+                        ? 'border-[#3B82F6]/60 bg-[#161B22]'
+                        : 'border-[#262D38] bg-[#161B22]/70 hover:border-[#364050]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-[#F0F4F8]"
+                    >
+                      <span>{faq.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-[#60A5FA]' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="animate-fade-in border-t border-[#262D38] px-4 py-3 text-xs leading-relaxed text-[#94A3B8]">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
+
+          {/* Final CTA */}
+          <Reveal delay={80}>
+            <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#262D38] bg-[#161B22] p-8 sm:flex-row sm:items-center">
+              <div className="space-y-2">
+                <BrandLogo size="md" />
+                <h3 className="font-display text-xl font-bold text-[#F0F4F8]">
+                  Your next email starts with a thought.
+                </h3>
+                <p className="text-xs leading-relaxed text-[#94A3B8]">
+                  Let SENT turn that thought into a message worth sending—no account required.
+                </p>
+              </div>
+
+              <Link to="/app/write" className="shrink-0">
+                <Button variant="primary" size="lg" className="group">
+                  Start Writing
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Button>
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>
