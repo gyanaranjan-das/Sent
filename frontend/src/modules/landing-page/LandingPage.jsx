@@ -216,24 +216,6 @@ export function LandingPage() {
                 </Button>
               </a>
             </div>
-
-            {/* Live Stage Preview Strip */}
-            <div
-              key={activeStep}
-              className="animate-fade-in mt-4 flex flex-col justify-between gap-2 rounded-xl border border-[#262D38] bg-[#0B0E13] px-4 py-3 text-xs sm:flex-row sm:items-center"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="rounded bg-[#3B82F6]/15 px-2 py-0.5 text-[11px] font-semibold text-[#60A5FA]">
-                  {STEPS[activeStep].previewLabel}
-                </span>
-                <span className="font-medium text-[#F0F4F8]">
-                  {STEPS[activeStep].previewValue}
-                </span>
-              </div>
-              <span className="text-[11px] text-[#94A3B8]">
-                Step {STEPS[activeStep].step} of 04
-              </span>
-            </div>
           </div>
 
           {/* Product Preview */}
@@ -270,24 +252,6 @@ export function LandingPage() {
                   {activePreview.body}
                 </div>
               </div>
-            </div>
-
-            {/* Live Stage Preview Strip */}
-            <div
-              key={activeStep}
-              className="animate-fade-in mt-4 flex flex-col justify-between gap-2 rounded-xl border border-[#262D38] bg-[#0B0E13] px-4 py-3 text-xs sm:flex-row sm:items-center"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="rounded bg-[#3B82F6]/15 px-2 py-0.5 text-[11px] font-semibold text-[#60A5FA]">
-                  {STEPS[activeStep].previewLabel}
-                </span>
-                <span className="font-medium text-[#F0F4F8]">
-                  {STEPS[activeStep].previewValue}
-                </span>
-              </div>
-              <span className="text-[11px] text-[#94A3B8]">
-                Step {STEPS[activeStep].step} of 04
-              </span>
             </div>
           </div>
         </div>
@@ -495,24 +459,6 @@ export function LandingPage() {
                   </Button>
                 </Link>
               </div>
-            </div>
-
-            {/* Live Stage Preview Strip */}
-            <div
-              key={activeStep}
-              className="animate-fade-in mt-4 flex flex-col justify-between gap-2 rounded-xl border border-[#262D38] bg-[#0B0E13] px-4 py-3 text-xs sm:flex-row sm:items-center"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="rounded bg-[#3B82F6]/15 px-2 py-0.5 text-[11px] font-semibold text-[#60A5FA]">
-                  {STEPS[activeStep].previewLabel}
-                </span>
-                <span className="font-medium text-[#F0F4F8]">
-                  {STEPS[activeStep].previewValue}
-                </span>
-              </div>
-              <span className="text-[11px] text-[#94A3B8]">
-                Step {STEPS[activeStep].step} of 04
-              </span>
             </div>
           </div>
         </div>
