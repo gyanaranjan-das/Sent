@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronDown,
   Mail,
   RefreshCw,
@@ -87,11 +86,26 @@ const STEPS = [
 ];
 
 const BENEFITS = [
-  'Save writing time on daily professional and academic emails',
-  'Communicate professionally across every context',
-  'Improve writing clarity and eliminate awkward phrasing',
-  'Reduce repetitive editing and formatting overhead',
-  'Create and send emails confidently with full human control',
+  {
+    label: 'Structure',
+    title: 'Zero chat clutter',
+    detail: 'Outputs clean subject and body fields directly into an editable workspace—no preamble.',
+  },
+  {
+    label: 'Accuracy',
+    title: 'Factual guardrails',
+    detail: 'Prompts forbid inventing dates, attachments, metrics, or commitments you never supplied.',
+  },
+  {
+    label: 'Control',
+    title: 'Baseline preservation',
+    detail: 'Manual edits stay separate from AI drafts so you can compare originals or revert anytime.',
+  },
+  {
+    label: 'Safety',
+    title: 'Human-gated delivery',
+    detail: 'Nothing sends automatically. Every Resend submission requires explicit confirmation.',
+  },
 ];
 
 const FAQS = [
@@ -326,17 +340,34 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-12 rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-6 sm:p-8">
-            <h3 className="font-display text-lg font-bold text-[#F0F4F8]">Why teams &amp; individuals use SENT</h3>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {BENEFITS.map((benefit) => (
-                <div key={benefit} className="flex items-start gap-2.5 text-xs text-[#94A3B8]/90">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3B82F6]" />
-                  <span>{benefit}</span>
-                </div>
-              ))}
+          <Reveal delay={120}>
+            <div className="mt-14 border-t border-[#262D38] pt-12">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <h3 className="font-display text-xl font-bold text-[#F0F4F8]">
+                  Built as a focused writing utility, not a chatbot
+                </h3>
+                <span className="text-xs text-[#94A3B8]">
+                  Predictable output with full editorial control
+                </span>
+              </div>
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {BENEFITS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-[#262D38] bg-[#161B22] p-5 transition-colors duration-200 hover:border-[#364050]"
+                  >
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
+                      {item.label}
+                    </span>
+                    <h4 className="mt-2 font-display text-sm font-semibold text-[#F0F4F8]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{item.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
