@@ -76,10 +76,10 @@ describe('Workspace & Landing Page UI', () => {
     expect(onLengthChange).toHaveBeenCalledWith('short');
   });
 
-  it('renders the Landing Page at root route with standalone S logo and workspace CTA', () => {
+  it('renders the Landing Page at root route with standalone S logo and workspace CTA', async () => {
     render(<App />);
     expect(
-      screen.getByRole('heading', { level: 1, name: /Write emails that/i })
+      await screen.findByRole('heading', { level: 1, name: /Write emails that/i })
     ).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /Start Writing/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByAltText('SENT folded S mark').length).toBeGreaterThan(0);
