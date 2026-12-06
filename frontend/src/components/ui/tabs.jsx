@@ -7,7 +7,7 @@ export function TabsList({ className, ...props }) {
   return (
     <TabsPrimitive.List
       className={cn(
-        'grid grid-cols-2 gap-1.5 rounded-xl border border-zinc-800 bg-zinc-950/80 p-1',
+        'grid grid-cols-2 gap-1.5 rounded-xl border border-[#262D38] bg-[#0B0E13] p-1',
         className
       )}
       {...props}
@@ -19,7 +19,7 @@ export function TabsTrigger({ className, ...props }) {
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        'flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-[#BAC095]/85 transition-all hover:text-[#F7F9EE] focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/50 data-[state=active]:bg-[#D4DE95] data-[state=active]:text-[#232615] data-[state=active]:shadow-sm',
+        'flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-[#94A3B8] transition-colors hover:text-[#F0F4F8] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/50 data-[state=active]:bg-[#3B82F6] data-[state=active]:text-white',
         className
       )}
       {...props}

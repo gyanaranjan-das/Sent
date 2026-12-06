@@ -3,6 +3,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/button.jsx';
+import { ConfirmDialog } from '../../components/ui/confirm-dialog.jsx';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs.jsx';
 import { WRITING_TONES } from '../../constants/emailOptions.js';
 
@@ -58,6 +59,7 @@ export function PersonasPage({
   });
   const [isSubmittingReq, setIsSubmittingReq] = useState(false);
   const [submittedRequest, setSubmittedRequest] = useState(null);
+  const [personaToDelete, setPersonaToDelete] = useState(null);
 
   const filteredOfficial = officialPersonas.filter((p) => {
     const q = searchQuery.trim().toLowerCase();
@@ -129,7 +131,6 @@ export function PersonasPage({
   };
 
   const handleDeleteCustom = async (persona) => {
-    if (!window.confirm(`Delete custom persona "${persona.name}"?`)) return;
     try {
       await onDeleteCustom(persona.id);
       if (editingId === persona.id) {
@@ -165,7 +166,7 @@ export function PersonasPage({
   return (
     <div className="flex-1 space-y-6">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid-cols-3 border-[#636B2F]/40 bg-[#31351F]/80">
+        <TabsList className="grid-cols-3 border-[#262D38]/40 bg-[#0B0E13]/80">
           <TabsTrigger value="library">
             <Users className="h-3.5 w-3.5" />
             Persona Library ({officialPersonas.length})
@@ -188,7 +189,7 @@ export function PersonasPage({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search official personas by role or purpose..."
-              className="w-full max-w-sm rounded-xl border border-[#636B2F]/45 bg-[#31351F]/85 px-3.5 py-2 text-xs text-[#F7F9EE] placeholder-[#BAC095]/50 focus:border-[#D4DE95] focus:outline-none"
+              className="w-full max-w-sm rounded-xl border border-[#262D38]/45 bg-[#0B0E13]/85 px-3.5 py-2 text-xs text-[#F0F4F8] placeholder-[#94A3B8]/50 focus:border-[#3B82F6] focus:outline-none"
             />
             {selectedPersonaId && (
               <Button variant="secondary" size="sm" onClick={() => onSelectPersona('')}>
@@ -205,28 +206,28 @@ export function PersonasPage({
                   key={persona.id}
                   className={`flex flex-col rounded-2xl border p-4 transition ${
                     isSelected
-                      ? 'border-[#D4DE95] bg-[#D4DE95]/15'
-                      : 'border-[#636B2F]/40 bg-[#636B2F]/15 hover:border-[#D4DE95]/60'
+                      ? 'border-[#3B82F6] bg-[#3B82F6]/15'
+                      : 'border-[#262D38]/40 bg-[#262D38]/15 hover:border-[#3B82F6]/60'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-display text-sm font-semibold text-[#F7F9EE]">
+                      <h3 className="font-display text-sm font-semibold text-[#F0F4F8]">
                         {persona.name}
                       </h3>
-                      <p className="text-[11px] font-medium text-[#D4DE95]">{persona.role}</p>
+                      <p className="text-[11px] font-medium text-[#3B82F6]">{persona.role}</p>
                     </div>
-                    <span className="rounded-full border border-[#636B2F]/40 bg-[#31351F] px-2 py-0.5 text-[10px] font-medium capitalize text-[#BAC095]">
+                    <span className="rounded-full border border-[#262D38]/40 bg-[#0B0E13] px-2 py-0.5 text-[10px] font-medium capitalize text-[#94A3B8]">
                       {persona.writingStyle}
                     </span>
                   </div>
 
-                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[#BAC095]/85">
+                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[#94A3B8]/85">
                     {persona.description}
                   </p>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-[#636B2F]/30 pt-3">
-                    <span className="text-[11px] capitalize text-[#BAC095]/75">
+                  <div className="mt-4 flex items-center justify-between border-t border-[#262D38]/30 pt-3">
+                    <span className="text-[11px] capitalize text-[#94A3B8]/75">
                       Tone: {persona.defaultTone}
                     </span>
                     <Button
@@ -257,10 +258,10 @@ export function PersonasPage({
         <TabsContent value="custom" className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           <form
             onSubmit={handleSaveCustom}
-            className="space-y-4 rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-5 xl:col-span-5"
+            className="space-y-4 rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5 xl:col-span-5"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-sm font-semibold text-[#F7F9EE]">
+              <h3 className="font-display text-sm font-semibold text-[#F0F4F8]">
                 {editingId ? 'Edit Custom Persona' : 'Create Custom Persona'}
               </h3>
               {editingId && (
@@ -270,7 +271,7 @@ export function PersonasPage({
                     setEditingId(null);
                     setForm(EMPTY_FORM);
                   }}
-                  className="text-xs text-[#D4DE95] hover:underline"
+                  className="text-xs text-[#3B82F6] hover:underline"
                 >
                   Cancel Edit
                 </button>
@@ -279,40 +280,52 @@ export function PersonasPage({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+                <label
+                  htmlFor="persona-name"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+                >
                   Persona Name *
                 </label>
                 <input
+                  id="persona-name"
                   required
                   minLength={2}
                   maxLength={80}
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="e.g., Technical PM"
-                  className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                  className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+                <label
+                  htmlFor="persona-role"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+                >
                   Role *
                 </label>
                 <input
+                  id="persona-role"
                   required
                   minLength={2}
                   maxLength={100}
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
                   placeholder="e.g., Project Manager"
-                  className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                  className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="persona-description"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 Description *
               </label>
               <textarea
+                id="persona-description"
                 required
                 minLength={5}
                 maxLength={500}
@@ -320,19 +333,23 @@ export function PersonasPage({
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="What this persona writes..."
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+                <label
+                  htmlFor="persona-style"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+                >
                   Writing Style
                 </label>
                 <select
+                  id="persona-style"
                   value={form.writingStyle}
                   onChange={(e) => setForm({ ...form, writingStyle: e.target.value })}
-                  className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs capitalize text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                  className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs capitalize text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
                 >
                   {WRITING_STYLES.map((style) => (
                     <option key={style} value={style}>
@@ -342,13 +359,17 @@ export function PersonasPage({
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+                <label
+                  htmlFor="persona-tone"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+                >
                   Default Tone
                 </label>
                 <select
+                  id="persona-tone"
                   value={form.defaultTone}
                   onChange={(e) => setForm({ ...form, defaultTone: e.target.value })}
-                  className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                  className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
                 >
                   {WRITING_TONES.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -360,43 +381,55 @@ export function PersonasPage({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="persona-behavior"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 Communication Behavior (one per line)
               </label>
               <textarea
+                id="persona-behavior"
                 rows={3}
                 value={form.communicationBehaviorText}
                 onChange={(e) =>
                   setForm({ ...form, communicationBehaviorText: e.target.value })
                 }
                 placeholder={'Communicates progress clearly\nHighlights blockers'}
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="persona-audience"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 Target Audience (comma-separated, optional)
               </label>
               <input
+                id="persona-audience"
                 value={form.targetAudienceText}
                 onChange={(e) => setForm({ ...form, targetAudienceText: e.target.value })}
                 placeholder="Developers, Clients, Management"
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="persona-instructions"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 Custom Instructions (optional)
               </label>
               <textarea
+                id="persona-instructions"
                 rows={2}
                 maxLength={500}
                 value={form.customInstructions}
                 onChange={(e) => setForm({ ...form, customInstructions: e.target.value })}
                 placeholder="Keep emails structured, concise, and action-oriented."
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3 py-2 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3 py-2 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
@@ -408,7 +441,7 @@ export function PersonasPage({
 
           <div className="space-y-3 xl:col-span-7">
             {customPersonas.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#636B2F]/50 bg-[#31351F]/40 p-8 text-center text-xs text-[#BAC095]/80">
+              <div className="rounded-2xl border border-dashed border-[#262D38]/50 bg-[#0B0E13]/40 p-8 text-center text-xs text-[#94A3B8]/80">
                 No custom personas yet. Use the builder to create your first tailored writing
                 persona.
               </div>
@@ -420,16 +453,16 @@ export function PersonasPage({
                     key={persona.id}
                     className={`rounded-2xl border p-4 ${
                       isSelected
-                        ? 'border-[#D4DE95] bg-[#D4DE95]/15'
-                        : 'border-[#636B2F]/40 bg-[#636B2F]/15'
+                        ? 'border-[#3B82F6] bg-[#3B82F6]/15'
+                        : 'border-[#262D38]/40 bg-[#262D38]/15'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="font-display text-sm font-semibold text-[#F7F9EE]">
+                        <h4 className="font-display text-sm font-semibold text-[#F0F4F8]">
                           {persona.name}
                         </h4>
-                        <p className="text-[11px] text-[#D4DE95]">
+                        <p className="text-[11px] text-[#3B82F6]">
                           {persona.role} • {persona.writingStyle} • {persona.defaultTone}
                         </p>
                       </div>
@@ -445,7 +478,7 @@ export function PersonasPage({
                         <Button
                           variant="secondary"
                           size="sm"
-                          onClick={() => handleDeleteCustom(persona)}
+                          onClick={() => setPersonaToDelete(persona)}
                           className="hover:text-rose-300"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -459,7 +492,7 @@ export function PersonasPage({
                         </Button>
                       </div>
                     </div>
-                    <p className="mt-2 text-xs text-[#BAC095]/85">{persona.description}</p>
+                    <p className="mt-2 text-xs text-[#94A3B8]/85">{persona.description}</p>
                   </div>
                 );
               })
@@ -471,13 +504,13 @@ export function PersonasPage({
         <TabsContent value="request" className="max-w-2xl">
           <form
             onSubmit={handleSubmitRequest}
-            className="space-y-4 rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-6"
+            className="space-y-4 rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-6"
           >
             <div>
-              <h3 className="font-display text-base font-semibold text-[#F7F9EE]">
+              <h3 className="font-display text-base font-semibold text-[#F0F4F8]">
                 Request an Official SENT Persona
               </h3>
-              <p className="mt-1 text-xs text-[#BAC095]/80">
+              <p className="mt-1 text-xs text-[#94A3B8]/80">
                 Missing a role? Suggest a persona below. Requests are reviewed by the SENT team and
                 are not added automatically.
               </p>
@@ -491,25 +524,33 @@ export function PersonasPage({
             )}
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="req-persona-name"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 Requested Persona Name *
               </label>
               <input
+                id="req-persona-name"
                 required
                 minLength={2}
                 maxLength={80}
                 value={reqForm.personaName}
                 onChange={(e) => setReqForm({ ...reqForm, personaName: e.target.value })}
                 placeholder="e.g., Real Estate Consultant"
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3.5 py-2.5 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3.5 py-2.5 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="req-persona-desc"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 What should this persona do? *
               </label>
               <textarea
+                id="req-persona-desc"
                 required
                 minLength={10}
                 maxLength={1000}
@@ -517,20 +558,24 @@ export function PersonasPage({
                 value={reqForm.description}
                 onChange={(e) => setReqForm({ ...reqForm, description: e.target.value })}
                 placeholder="Describe responsibilities, typical emails, and audience..."
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3.5 py-2.5 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3.5 py-2.5 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#BAC095]/90">
+              <label
+                htmlFor="req-persona-reason"
+                className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]"
+              >
                 Why would this persona be useful? (optional)
               </label>
               <input
+                id="req-persona-reason"
                 maxLength={500}
                 value={reqForm.reason}
                 onChange={(e) => setReqForm({ ...reqForm, reason: e.target.value })}
                 placeholder="e.g., I regularly communicate with property owners and buyers."
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/90 px-3.5 py-2.5 text-xs text-[#F7F9EE] focus:border-[#D4DE95] focus:outline-none"
+                className="w-full rounded-xl border border-[#262D38] bg-[#0B0E13] px-3.5 py-2.5 text-xs text-[#F0F4F8] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
@@ -541,6 +586,21 @@ export function PersonasPage({
           </form>
         </TabsContent>
       </Tabs>
+
+      <ConfirmDialog
+        open={Boolean(personaToDelete)}
+        onOpenChange={(open) => !open && setPersonaToDelete(null)}
+        title="Delete Custom Persona?"
+        description={
+          personaToDelete
+            ? `Are you sure you want to delete "${personaToDelete.name}"? This cannot be undone.`
+            : ''
+        }
+        confirmLabel="Delete"
+        onConfirm={() => {
+          if (personaToDelete) handleDeleteCustom(personaToDelete);
+        }}
+      />
     </div>
   );
 }

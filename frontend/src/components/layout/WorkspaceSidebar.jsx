@@ -12,7 +12,7 @@ const NAV_ITEMS = [
 export function WorkspaceSidebar({ activeMode, onModeChange }) {
   return (
     <>
-      <div className="mb-4 grid grid-cols-4 gap-1.5 rounded-xl border border-[#636B2F]/40 bg-[#31351F]/80 p-1 lg:hidden">
+      <div className="mb-4 grid grid-cols-4 gap-1.5 rounded-xl border border-[#262D38]/40 bg-[#0B0E13]/80 p-1 lg:hidden">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const isActive = activeMode === id;
           return (
@@ -23,8 +23,8 @@ export function WorkspaceSidebar({ activeMode, onModeChange }) {
               className={cn(
                 'flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition',
                 isActive
-                  ? 'bg-[#D4DE95] text-[#232615]'
-                  : 'text-[#BAC095]/80 hover:text-[#F7F9EE]'
+                  ? 'bg-[#3B82F6] text-[#FFFFFF]'
+                  : 'text-[#94A3B8]/80 hover:text-[#F0F4F8]'
               )}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -34,10 +34,10 @@ export function WorkspaceSidebar({ activeMode, onModeChange }) {
         })}
       </div>
 
-      <aside className="hidden w-60 shrink-0 flex-col rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-4 backdrop-blur-sm lg:flex">
-        <div className="flex items-center justify-between border-b border-[#636B2F]/35 pb-4">
+      <aside className="hidden w-60 shrink-0 flex-col rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-4 backdrop-blur-sm lg:flex">
+        <div className="flex items-center justify-between border-b border-[#262D38]/35 pb-4">
           <BrandLogo size="md" />
-          <span className="rounded-md bg-[#31351F] px-2 py-0.5 text-[10px] font-semibold text-[#BAC095]/85">
+          <span className="rounded-md bg-[#0B0E13] px-2 py-0.5 text-[10px] font-semibold text-[#94A3B8]/85">
             v1.0
           </span>
         </div>
@@ -53,14 +53,14 @@ export function WorkspaceSidebar({ activeMode, onModeChange }) {
                 className={cn(
                   'flex items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition',
                   isActive
-                    ? 'border-[#D4DE95]/70 bg-[#D4DE95]/20 text-[#F7F9EE] shadow-sm'
-                    : 'border-transparent text-[#BAC095]/85 hover:border-[#636B2F]/40 hover:bg-[#636B2F]/20 hover:text-[#F7F9EE]'
+                    ? 'border-[#3B82F6]/70 bg-[#3B82F6]/20 text-[#F0F4F8] shadow-sm'
+                    : 'border-transparent text-[#94A3B8]/85 hover:border-[#262D38]/40 hover:bg-[#262D38]/20 hover:text-[#F0F4F8]'
                 )}
               >
                 <Icon
                   className={cn(
                     'mt-0.5 h-4 w-4 shrink-0',
-                    isActive ? 'text-[#D4DE95]' : 'text-[#BAC095]/75'
+                    isActive ? 'text-[#3B82F6]' : 'text-[#94A3B8]/75'
                   )}
                 />
                 <div>
@@ -72,7 +72,7 @@ export function WorkspaceSidebar({ activeMode, onModeChange }) {
           })}
         </nav>
 
-        <div className="mt-4 rounded-xl border border-[#636B2F]/35 bg-[#31351F]/70 p-3 text-[11px] leading-relaxed text-[#BAC095]/85">
+        <div className="mt-4 rounded-xl border border-[#262D38]/35 bg-[#0B0E13]/70 p-3 text-[11px] leading-relaxed text-[#94A3B8]/85">
           All drafts stay in your current browser session. Sending always requires explicit
           confirmation.
         </div>

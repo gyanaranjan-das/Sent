@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
-/* Mossy Hollow — 60-30-10 Color System */
+/* SENT — High-Contrast Neutral Slate + Crisp Blue (60-30-10) */
 :root {
   /* 60% Dominant */
-  --sent-bg: #3D4127;
-  --sent-bg-deep: #31351F;
+  --sent-bg: #0E1116;
+  --sent-bg-deep: #0B0E13;
 
   /* 30% Secondary */
-  --sent-secondary: #636B2F;
-  --sent-surface: #4E5526;
-  --sent-elevated: #636B2F;
-  --sent-border: rgba(186, 192, 149, 0.22);
+  --sent-surface: #161B22;
+  --sent-elevated: #1E242E;
+  --sent-border: #262D38;
 
-  /* 10% Accent */
-  --sent-accent: #D4DE95;
-  --sent-accent-soft: #BAC095;
+  /* 10% Accent (aligned with S mark) */
+  --sent-accent: #3B82F6;
+  --sent-accent-hover: #2563EB;
+  --sent-accent-soft: #60A5FA;
 
   /* Typography & Feedback */
-  --sent-text: #F7F9EE;
-  --sent-text-muted: #BAC095;
-  --sent-success: #34D399;
-  --sent-error: #FDA4AF;
+  --sent-text: #F0F4F8;
+  --sent-text-muted: #94A3B8;
 }
 
 @layer base {
@@ -45,38 +43,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--sent-secondary);
+  background: #262D38;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--sent-accent);
-}
-
-@keyframes sent-float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-2.5px);
-  }
-}
-
-@keyframes sent-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-sent-float {
-  animation: sent-float 4s ease-in-out infinite;
-}
-
-.animate-sent-fade-up {
-  animation: sent-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: #3B82F6;
 }

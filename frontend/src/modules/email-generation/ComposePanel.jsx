@@ -64,16 +64,16 @@ export function ComposePanel({
   const ActionIcon = isWrite ? Sparkles : isImprove ? Wand2 : RefreshCw;
 
   return (
-    <section className="flex flex-col rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-5 shadow-xl backdrop-blur-sm sm:p-6">
-      <div className="mb-4 border-b border-[#636B2F]/35 pb-3">
-        <h2 className="font-display text-sm font-semibold text-[#F7F9EE]">
+    <section className="flex flex-col rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5 shadow-xl backdrop-blur-sm sm:p-6">
+      <div className="mb-4 border-b border-[#262D38]/35 pb-3">
+        <h2 className="font-display text-sm font-semibold text-[#F0F4F8]">
           {isWrite
             ? 'Write a New Email'
             : isImprove
               ? 'Improve Existing Draft'
               : 'Rewrite Email Style'}
         </h2>
-        <p className="mt-0.5 text-xs text-[#BAC095]/80">
+        <p className="mt-0.5 text-xs text-[#94A3B8]/80">
           {isWrite
             ? 'Describe your intent in natural language.'
             : isImprove
@@ -98,11 +98,11 @@ export function ComposePanel({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="description-input"
-                  className="text-xs font-semibold uppercase tracking-wider text-[#BAC095]/90"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]/90"
                 >
                   Describe the email you want to write
                 </label>
-                <span className="text-[11px] text-[#BAC095]/75">{description.length}/2500</span>
+                <span className="text-[11px] text-[#94A3B8]/75">{description.length}/2500</span>
               </div>
               <textarea
                 id="description-input"
@@ -112,18 +112,18 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={2500}
                 placeholder="Describe the email you want to write..."
-                className="w-full resize-none rounded-xl border border-[#636B2F]/45 bg-[#31351F]/85 px-3.5 py-3 text-sm leading-relaxed text-[#F7F9EE] placeholder-[#BAC095]/45 transition focus:border-[#D4DE95] focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/30 disabled:opacity-60"
+                className="w-full resize-none rounded-xl border border-[#262D38]/45 bg-[#0B0E13]/85 px-3.5 py-3 text-sm leading-relaxed text-[#F0F4F8] placeholder-[#94A3B8]/45 transition focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:opacity-60"
               />
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-medium text-[#BAC095]/80">Try:</span>
+                <span className="text-[11px] font-medium text-[#94A3B8]/80">Try:</span>
                 {QUICK_EXAMPLES.map((example) => (
                   <button
                     key={example.label}
                     type="button"
                     disabled={isBusy}
                     onClick={() => onApplyExample(example)}
-                    className="rounded-md border border-[#636B2F]/45 bg-[#31351F]/75 px-2 py-1 text-[11px] font-medium text-[#BAC095] transition hover:border-[#D4DE95] hover:text-[#F7F9EE] disabled:opacity-50"
+                    className="rounded-md border border-[#262D38]/45 bg-[#0B0E13]/75 px-2 py-1 text-[11px] font-medium text-[#94A3B8] transition hover:border-[#3B82F6] hover:text-[#F0F4F8] disabled:opacity-50"
                   >
                     {example.label}
                   </button>
@@ -134,7 +134,7 @@ export function ComposePanel({
             <div className="space-y-2">
               <label
                 htmlFor="context-input"
-                className="text-xs font-semibold uppercase tracking-wider text-[#BAC095]/90"
+                className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]/90"
               >
                 Additional Context <span className="font-normal opacity-75">(Optional)</span>
               </label>
@@ -146,7 +146,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={1500}
                 placeholder="Recipient role, organization, or key points..."
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/85 px-3.5 py-2.5 text-sm text-[#F7F9EE] placeholder-[#BAC095]/45 transition focus:border-[#D4DE95] focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/30 disabled:opacity-60"
+                className="w-full rounded-xl border border-[#262D38]/45 bg-[#0B0E13]/85 px-3.5 py-2.5 text-sm text-[#F0F4F8] placeholder-[#94A3B8]/45 transition focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:opacity-60"
               />
             </div>
           </>
@@ -155,7 +155,7 @@ export function ComposePanel({
             <div className="space-y-2">
               <label
                 htmlFor="draft-subject-input"
-                className="text-xs font-semibold uppercase tracking-wider text-[#BAC095]/90"
+                className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]/90"
               >
                 Existing Subject <span className="font-normal opacity-75">(Optional)</span>
               </label>
@@ -167,7 +167,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={300}
                 placeholder="Paste existing subject line..."
-                className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/85 px-3.5 py-2.5 text-sm text-[#F7F9EE] placeholder-[#BAC095]/45 transition focus:border-[#D4DE95] focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/30 disabled:opacity-60"
+                className="w-full rounded-xl border border-[#262D38]/45 bg-[#0B0E13]/85 px-3.5 py-2.5 text-sm text-[#F0F4F8] placeholder-[#94A3B8]/45 transition focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:opacity-60"
               />
             </div>
 
@@ -175,11 +175,11 @@ export function ComposePanel({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="draft-body-input"
-                  className="text-xs font-semibold uppercase tracking-wider text-[#BAC095]/90"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]/90"
                 >
                   Original Email Body
                 </label>
-                <span className="text-[11px] text-[#BAC095]/75">{draftBody.length}/10000</span>
+                <span className="text-[11px] text-[#94A3B8]/75">{draftBody.length}/10000</span>
               </div>
               <textarea
                 id="draft-body-input"
@@ -189,14 +189,14 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={10000}
                 placeholder="Paste your existing email draft here..."
-                className="w-full resize-none rounded-xl border border-[#636B2F]/45 bg-[#31351F]/85 px-3.5 py-3 text-sm leading-relaxed text-[#F7F9EE] placeholder-[#BAC095]/45 transition focus:border-[#D4DE95] focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/30 disabled:opacity-60"
+                className="w-full resize-none rounded-xl border border-[#262D38]/45 bg-[#0B0E13]/85 px-3.5 py-3 text-sm leading-relaxed text-[#F0F4F8] placeholder-[#94A3B8]/45 transition focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:opacity-60"
               />
             </div>
 
             {isImprove && (
               <>
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#BAC095]/90">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]/90">
                     Improvement Focus
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -210,8 +210,8 @@ export function ComposePanel({
                           onClick={() => onImprovementModeChange(mode.id)}
                           className={`rounded-xl border px-3 py-2 text-left transition ${
                             isSelected
-                              ? 'border-[#D4DE95] bg-[#D4DE95]/20 text-[#F7F9EE]'
-                              : 'border-[#636B2F]/40 bg-[#31351F]/65 text-[#BAC095]/85 hover:bg-[#636B2F]/25 hover:text-[#F7F9EE]'
+                              ? 'border-[#3B82F6] bg-[#3B82F6]/20 text-[#F0F4F8]'
+                              : 'border-[#262D38]/40 bg-[#0B0E13]/65 text-[#94A3B8]/85 hover:bg-[#262D38]/25 hover:text-[#F0F4F8]'
                           }`}
                         >
                           <div className="text-xs font-semibold">{mode.label}</div>
@@ -225,7 +225,7 @@ export function ComposePanel({
                 <div className="space-y-2">
                   <label
                     htmlFor="improvement-instructions"
-                    className="text-xs font-semibold uppercase tracking-wider text-[#BAC095]/90"
+                    className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]/90"
                   >
                     Custom Instructions <span className="font-normal opacity-75">(Optional)</span>
                   </label>
@@ -237,7 +237,7 @@ export function ComposePanel({
                     disabled={isBusy}
                     maxLength={1000}
                     placeholder="e.g., Make it more respectful and remove repetition..."
-                    className="w-full rounded-xl border border-[#636B2F]/45 bg-[#31351F]/85 px-3.5 py-2.5 text-sm text-[#F7F9EE] placeholder-[#BAC095]/45 transition focus:border-[#D4DE95] focus:outline-none focus:ring-2 focus:ring-[#D4DE95]/30 disabled:opacity-60"
+                    className="w-full rounded-xl border border-[#262D38]/45 bg-[#0B0E13]/85 px-3.5 py-2.5 text-sm text-[#F0F4F8] placeholder-[#94A3B8]/45 transition focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:opacity-60"
                   />
                 </div>
               </>

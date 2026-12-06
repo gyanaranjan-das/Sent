@@ -1,9 +1,36 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { env } from '../config/env.js';
 import { OFFICIAL_PERSONAS, OFFICIAL_PERSONA_MAP } from './predefined/persona-library.js';
 
-// In-memory prototype stores (keeps MVP database-free while supporting CRUD & request tracking)
+const DATA_DIR = path.resolve(process.cwd(), 'data');
+const REQUESTS_FILE = path.join(DATA_DIR, 'persona-requests.json');
+
 const customPersonas = new Map();
-const personaRequests = [];
+const inMemoryRequests = [];
+
+const readPersistedRequests = () => {
+  if (env.nodeEnv === 'test') return inMemoryRequests;
+  try {
+    if (!fs.existsSync(REQUESTS_FILE)) return [];
+    const raw = fs.readFileSync(REQUESTS_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const writePersistedRequests = (requests) => {
+  if (env.nodeEnv === 'test') return;
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(REQUESTS_FILE, JSON.stringify(requests, null, 2), 'utf8');
+  } catch {
+    // Ignore disk write errors gracefully
+  }
+};
 
 export const personasRepository = {
   findAllOfficial() {
@@ -56,7 +83,8 @@ export const personasRepository = {
 
   findDuplicateRequest(personaName) {
     const normalized = personaName.trim().toLowerCase();
-    return personaRequests.find((req) => req.personaName.trim().toLowerCase() === normalized) || null;
+    const requests = readPersistedRequests();
+    return requests.find((req) => req.personaName.trim().toLowerCase() === normalized) || null;
   },
 
   createRequest(requestData) {
@@ -67,7 +95,13 @@ export const personasRepository = {
       status: 'Pending',
       createdAt: new Date().toISOString(),
     };
-    personaRequests.push(record);
+    if (env.nodeEnv === 'test') {
+      inMemoryRequests.push(record);
+    } else {
+      const requests = readPersistedRequests();
+      requests.push(record);
+      writePersistedRequests(requests);
+    }
     return record;
   },
 };

@@ -135,19 +135,19 @@ export function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4DE95]/40 bg-[#636B2F]/25 px-3.5 py-1.5 text-xs font-medium text-[#BAC095]">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#3B82F6]/40 bg-[#262D38]/25 px-3.5 py-1.5 text-xs font-medium text-[#94A3B8]">
               <BrandLogo size="sm" showWordmark={false} />
               <span>AI Email Assistant</span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-[#F7F9EE] sm:text-5xl">
+            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-[#F0F4F8] sm:text-5xl">
               Write emails that{' '}
-              <span className="bg-gradient-to-r from-[#BAC095] to-[#D4DE95] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#94A3B8] to-[#3B82F6] bg-clip-text text-transparent">
                 sound like you.
               </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#BAC095]/85">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#94A3B8]/85">
               Turn your thoughts into clear, professional, and well-written emails with the power
               of AI. Describe it. Refine it. Send it.
             </p>
@@ -166,16 +166,16 @@ export function LandingPage() {
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-[#BAC095]/85">
+            <div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-[#94A3B8]/85">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#D4DE95]" />5 Writing Tones
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" />5 Writing Tones
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#D4DE95]" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" />
                 Grammar &amp; Clarity Polish
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#D4DE95]" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#3B82F6]" />
                 One-Click Copy &amp; Resend
               </span>
             </div>
@@ -183,10 +183,10 @@ export function LandingPage() {
 
           {/* Product Preview */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#636B2F]/45 bg-[#636B2F]/20 p-5 shadow-2xl backdrop-blur-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#636B2F]/35 pb-3.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#F7F9EE]">
-                  <Mail className="h-4 w-4 text-[#D4DE95]" />
+            <div className="rounded-2xl border border-[#262D38]/45 bg-[#262D38]/20 p-5 shadow-2xl backdrop-blur-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#262D38]/35 pb-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#F0F4F8]">
+                  <Mail className="h-4 w-4 text-[#3B82F6]" />
                   Sample Tone Preview
                 </div>
                 <div className="flex gap-1.5">
@@ -197,8 +197,8 @@ export function LandingPage() {
                       onClick={() => setPreviewTone(key)}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
                         previewTone === key
-                          ? 'bg-[#D4DE95] font-semibold text-[#232615]'
-                          : 'bg-[#31351F]/80 text-[#BAC095] hover:text-[#F7F9EE]'
+                          ? 'bg-[#3B82F6] font-semibold text-[#FFFFFF]'
+                          : 'bg-[#0B0E13]/80 text-[#94A3B8] hover:text-[#F0F4F8]'
                       }`}
                     >
                       {item.label}
@@ -208,11 +208,11 @@ export function LandingPage() {
               </div>
 
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl border border-[#636B2F]/40 bg-[#31351F]/85 px-3.5 py-2.5 text-xs">
-                  <span className="font-semibold text-[#BAC095]/75">Subject: </span>
-                  <span className="font-medium text-[#F7F9EE]">{activePreview.subject}</span>
+                <div className="rounded-xl border border-[#262D38]/40 bg-[#0B0E13]/85 px-3.5 py-2.5 text-xs">
+                  <span className="font-semibold text-[#94A3B8]/75">Subject: </span>
+                  <span className="font-medium text-[#F0F4F8]">{activePreview.subject}</span>
                 </div>
-                <div className="whitespace-pre-wrap rounded-xl border border-[#636B2F]/40 bg-[#31351F]/85 p-4 text-xs leading-relaxed text-[#F7F9EE]/95">
+                <div className="whitespace-pre-wrap rounded-xl border border-[#262D38]/40 bg-[#0B0E13]/85 p-4 text-xs leading-relaxed text-[#F0F4F8]/95">
                   {activePreview.body}
                 </div>
               </div>
@@ -222,13 +222,13 @@ export function LandingPage() {
       </section>
 
       {/* Features */}
-      <section id="features" className="border-t border-[#636B2F]/35 bg-[#31351F]/45 py-16">
+      <section id="features" className="border-t border-[#262D38]/35 bg-[#0B0E13]/45 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-bold text-[#F7F9EE]">
+            <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">
               Built for fast, intentional communication
             </h2>
-            <p className="mt-2 text-sm text-[#BAC095]/80">
+            <p className="mt-2 text-sm text-[#94A3B8]/80">
               Six focused capabilities designed to take you from rough thought to polished message.
             </p>
           </div>
@@ -238,15 +238,15 @@ export function LandingPage() {
               <Link
                 key={title}
                 to={route}
-                className="group rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-5 transition hover:border-[#D4DE95]/70 hover:bg-[#636B2F]/25"
+                className="group rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5 transition hover:border-[#3B82F6]/70 hover:bg-[#262D38]/25"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4DE95]/20 text-[#D4DE95]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#3B82F6]">
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="mt-3 font-display text-sm font-semibold text-[#F7F9EE] group-hover:text-[#BAC095]">
+                <h3 className="mt-3 font-display text-sm font-semibold text-[#F0F4F8] group-hover:text-[#94A3B8]">
                   {title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#BAC095]/80">{description}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]/80">{description}</p>
               </Link>
             ))}
           </div>
@@ -256,30 +256,30 @@ export function LandingPage() {
       {/* How It Works + Benefits */}
       <section id="how-it-works" className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-[#F7F9EE]">How SENT Works</h2>
+          <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">How SENT Works</h2>
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-5"
+                className="rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5"
               >
-                <span className="text-xs font-bold tracking-wider text-[#D4DE95]">
+                <span className="text-xs font-bold tracking-wider text-[#3B82F6]">
                   STEP {item.step}
                 </span>
-                <h3 className="mt-2 font-display text-base font-semibold text-[#F7F9EE]">
+                <h3 className="mt-2 font-display text-base font-semibold text-[#F0F4F8]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#BAC095]/80">{item.text}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]/80">{item.text}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-6 sm:p-8">
-            <h3 className="font-display text-lg font-bold text-[#F7F9EE]">Why teams &amp; individuals use SENT</h3>
+          <div className="mt-12 rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-6 sm:p-8">
+            <h3 className="font-display text-lg font-bold text-[#F0F4F8]">Why teams &amp; individuals use SENT</h3>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {BENEFITS.map((benefit) => (
-                <div key={benefit} className="flex items-start gap-2.5 text-xs text-[#BAC095]/90">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D4DE95]" />
+                <div key={benefit} className="flex items-start gap-2.5 text-xs text-[#94A3B8]/90">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3B82F6]" />
                   <span>{benefit}</span>
                 </div>
               ))}
@@ -289,11 +289,11 @@ export function LandingPage() {
       </section>
 
       {/* FAQ + Final CTA */}
-      <section id="faq" className="border-t border-[#636B2F]/35 bg-[#31351F]/45 py-16">
+      <section id="faq" className="border-t border-[#262D38]/35 bg-[#0B0E13]/45 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-2xl font-bold text-[#F7F9EE]">
+              <h2 className="font-display text-2xl font-bold text-[#F0F4F8]">
                 Frequently Asked Questions
               </h2>
               <div className="mt-6 space-y-2.5">
@@ -302,23 +302,23 @@ export function LandingPage() {
                   return (
                     <div
                       key={faq.q}
-                      className="rounded-xl border border-[#636B2F]/40 bg-[#3D4127]/80"
+                      className="rounded-xl border border-[#262D38]/40 bg-[#0E1116]/80"
                     >
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                        className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-[#F7F9EE]"
+                        className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-[#F0F4F8]"
                       >
                         <span>{faq.q}</span>
                         <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-[#BAC095] transition-transform ${
-                            isOpen ? 'rotate-180 text-[#D4DE95]' : ''
+                          className={`h-4 w-4 shrink-0 text-[#94A3B8] transition-transform ${
+                            isOpen ? 'rotate-180 text-[#3B82F6]' : ''
                           }`}
                         />
                       </button>
                       {isOpen && (
-                        <div className="border-t border-[#636B2F]/30 px-4 py-3 text-xs leading-relaxed text-[#BAC095]/85">
+                        <div className="border-t border-[#262D38]/30 px-4 py-3 text-xs leading-relaxed text-[#94A3B8]/85">
                           {faq.a}
                         </div>
                       )}
@@ -328,12 +328,12 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-[#D4DE95]/45 bg-gradient-to-br from-[#636B2F]/30 to-[#D4DE95]/15 p-8 lg:col-span-5">
+            <div className="flex flex-col justify-center rounded-2xl border border-[#3B82F6]/45 bg-gradient-to-br from-[#262D38]/30 to-[#3B82F6]/15 p-8 lg:col-span-5">
               <BrandLogo size="lg" />
-              <h3 className="mt-4 font-display text-xl font-bold text-[#F7F9EE]">
+              <h3 className="mt-4 font-display text-xl font-bold text-[#F0F4F8]">
                 Your next email starts with a thought.
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#BAC095]/90">
+              <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]/90">
                 Let SENT turn that thought into a message worth sending—no account required.
               </p>
               <div className="mt-6">

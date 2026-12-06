@@ -53,28 +53,28 @@ export function AboutPage() {
         {FEATURES.map(({ icon: Icon, title, description }) => (
           <div
             key={title}
-            className="rounded-2xl border border-[#636B2F]/40 bg-[#636B2F]/15 p-5 shadow-lg"
+            className="rounded-2xl border border-[#262D38]/40 bg-[#262D38]/15 p-5 shadow-lg"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4DE95]/20 text-[#D4DE95]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#3B82F6]">
               <Icon className="h-4 w-4" />
             </div>
-            <h2 className="mt-3 font-display text-sm font-semibold text-[#F7F9EE]">{title}</h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#BAC095]/85">{description}</p>
+            <h2 className="mt-3 font-display text-sm font-semibold text-[#F0F4F8]">{title}</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]/85">{description}</p>
           </div>
         ))}
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3 text-xs">
-        <Link to="/app/personas" className="text-[#D4DE95] hover:underline">
+        <Link to="/app/personas" className="text-[#3B82F6] hover:underline">
           Explore AI Personas →
         </Link>
-        <Link to="/topical-map" className="text-[#D4DE95] hover:underline">
+        <Link to="/topical-map" className="text-[#3B82F6] hover:underline">
           View Topical Map &amp; ICP Keywords →
         </Link>
-        <Link to="/ai-info" className="text-[#D4DE95] hover:underline">
+        <Link to="/ai-info" className="text-[#3B82F6] hover:underline">
           Read AI Info →
         </Link>
-        <Link to="/sitemap" className="text-[#D4DE95] hover:underline">
+        <Link to="/sitemap" className="text-[#3B82F6] hover:underline">
           HTML Sitemap →
         </Link>
       </div>

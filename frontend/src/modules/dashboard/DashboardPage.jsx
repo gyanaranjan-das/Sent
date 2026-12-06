@@ -214,21 +214,21 @@ export function DashboardPage({ health }) {
     <main className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F7F9EE]">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F0F4F8]">
             AI Email Composition Studio
           </h1>
-          <p className="mt-1 text-sm text-[#BAC095]/85">
+          <p className="mt-1 text-sm text-[#94A3B8]/85">
             Turn brief ideas or rough drafts into clear, polished emails ready to copy or send.
           </p>
         </div>
 
         {sessionActivity.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#BAC095]/80">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#94A3B8]/80">
             <span className="font-semibold uppercase tracking-wider">Session:</span>
             {sessionActivity.slice(0, 2).map((item) => (
               <span
                 key={item.id}
-                className="rounded-full border border-[#636B2F]/50 bg-[#31351F] px-2.5 py-1 text-[#F7F9EE]"
+                className="rounded-full border border-[#262D38]/50 bg-[#0B0E13] px-2.5 py-1 text-[#F0F4F8]"
               >
                 {item.action} • {item.time}
               </span>
@@ -289,6 +289,11 @@ export function DashboardPage({ health }) {
             <EmailEditor
               subject={editedSubject}
               body={editedBody}
+              originalDraft={
+                activeMode === 'improve' || activeMode === 'rewrite'
+                  ? { subject: draftSubject, body: draftBody }
+                  : null
+              }
               onSubjectChange={setEditedSubject}
               onBodyChange={setEditedBody}
               isBusy={isBusy}

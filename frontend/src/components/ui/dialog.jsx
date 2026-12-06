@@ -12,7 +12,7 @@ export function DialogContent({ className, children, disableClose = false, ...pr
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#636B2F]/50 bg-[#3D4127] p-6 shadow-2xl focus:outline-none',
+          'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#262D38] bg-[#161B22] p-6 shadow-2xl focus:outline-none',
           className
         )}
         {...props}
@@ -34,7 +34,7 @@ export function DialogContent({ className, children, disableClose = false, ...pr
 export function DialogTitle({ className, ...props }) {
   return (
     <DialogPrimitive.Title
-      className={cn('font-display text-base font-semibold text-[#F7F9EE]', className)}
+      className={cn('font-display text-base font-semibold text-[#F0F4F8]', className)}
       {...props}
     />
   );
@@ -43,7 +43,7 @@ export function DialogTitle({ className, ...props }) {
 export function DialogDescription({ className, ...props }) {
   return (
     <DialogPrimitive.Description
-      className={cn('mt-1 text-xs text-[#BAC095]/85', className)}
+      className={cn('mt-1 text-xs text-[#94A3B8]', className)}
       {...props}
     />
   );
