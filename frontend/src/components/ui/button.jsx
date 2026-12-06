@@ -3,7 +3,7 @@ import { cn } from '../../lib/utils.js';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-950/50 hover:from-violet-500 hover:to-indigo-500',
+    'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-950/50 hover:from-sky-400 hover:to-blue-500',
   secondary:
     'border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100',
   light: 'bg-zinc-100 text-zinc-950 shadow-sm hover:bg-white',

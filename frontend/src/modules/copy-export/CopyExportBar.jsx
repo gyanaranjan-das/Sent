@@ -1,7 +1,7 @@
 import { Check, Copy, FileText, Mail } from 'lucide-react';
+import { Button } from '../../components/ui/button.jsx';
 import { useClipboard } from '../../hooks/useClipboard.js';
 import { formatFullEmail } from '../../utils/validation.js';
-import { Button } from '../ui/button.jsx';
 
 export function CopyExportBar({ subject, body }) {
   const { copiedKey, copy } = useClipboard();

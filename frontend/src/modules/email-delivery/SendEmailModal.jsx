@@ -1,9 +1,9 @@
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { Button } from '../../components/ui/button.jsx';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../components/ui/dialog.jsx';
 import { sendFormSchema } from '../../utils/validation.js';
-import { Button } from '../ui/button.jsx';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog.jsx';
 
 export function SendEmailModal({
   isOpen,
@@ -15,7 +15,7 @@ export function SendEmailModal({
   onSend,
 }) {
   const [recipient, setRecipient] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | success | error
+  const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [deliveryId, setDeliveryId] = useState(null);
 
@@ -44,7 +44,7 @@ export function SendEmailModal({
       });
       setDeliveryId(result?.id || null);
       setStatus('success');
-      toast.success('Email delivered successfully.');
+      toast.success('Email accepted by delivery provider.');
     } catch (error) {
       const msg = error?.message || 'Failed to send email.';
       setErrorMessage(msg);
@@ -78,9 +78,9 @@ export function SendEmailModal({
             <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
               <div>
-                <p className="font-semibold">Email delivered successfully</p>
+                <p className="font-semibold">Email accepted by delivery provider</p>
                 <p className="mt-1 text-xs text-emerald-300/80">
-                  Sent to <span className="font-medium text-emerald-100">{recipient}</span>
+                  Submitted to <span className="font-medium text-emerald-100">{recipient}</span>
                   {deliveryId ? ` (ID: ${deliveryId})` : ''}.
                 </p>
               </div>
@@ -106,7 +106,7 @@ export function SendEmailModal({
                 onChange={(e) => setRecipient(e.target.value)}
                 disabled={isSending}
                 placeholder="recipient@company.com"
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 

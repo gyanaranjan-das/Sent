@@ -7,9 +7,9 @@ import {
   Sparkles,
   SpellCheck,
 } from 'lucide-react';
-import { Button } from '../ui/button.jsx';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip.jsx';
-import { CopyExportBar } from './CopyExportBar.jsx';
+import { Button } from '../../components/ui/button.jsx';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip.jsx';
+import { CopyExportBar } from '../copy-export/CopyExportBar.jsx';
 
 export function EmailEditor({
   subject,
@@ -33,14 +33,13 @@ export function EmailEditor({
 
   return (
     <section className="flex flex-col rounded-2xl border border-zinc-800/90 bg-zinc-900/50 shadow-xl backdrop-blur-sm">
-      {/* Editor Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 px-5 py-4 sm:px-6">
         <div className="flex items-center gap-2.5">
           <h2 className="font-display text-sm font-semibold text-zinc-100">
             Email Workspace
           </h2>
           {isBusy ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
               <Loader2 className="h-3 w-3 animate-spin" />
               Writing...
             </span>
@@ -107,7 +106,6 @@ export function EmailEditor({
         </div>
       </div>
 
-      {/* Quick AI Refinement Strip */}
       <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800/60 bg-zinc-950/40 px-5 py-2.5 sm:px-6">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
           Quick Refine:
@@ -116,16 +114,16 @@ export function EmailEditor({
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('grammar')}
-          className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-violet-500/40 hover:text-violet-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <SpellCheck className="h-3 w-3 text-violet-400" />
+          <SpellCheck className="h-3 w-3 text-sky-400" />
           Fix Grammar
         </button>
         <button
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('shorten')}
-          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-violet-500/40 hover:text-violet-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Make Shorter
         </button>
@@ -133,7 +131,7 @@ export function EmailEditor({
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('expand')}
-          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-violet-500/40 hover:text-violet-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Expand Detail
         </button>
@@ -141,14 +139,13 @@ export function EmailEditor({
           type="button"
           disabled={!body.trim() || isBusy}
           onClick={() => onQuickRefine('rewrite')}
-          className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-violet-500/40 hover:text-violet-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-sky-500/40 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Sparkles className="h-3 w-3 text-violet-400" />
+          <Sparkles className="h-3 w-3 text-sky-400" />
           Apply {activeTone} Tone
         </button>
       </div>
 
-      {/* Subject + Body Fields */}
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div className="space-y-1.5">
           <label
@@ -164,7 +161,7 @@ export function EmailEditor({
             onChange={(e) => onSubjectChange(e.target.value)}
             disabled={isBusy}
             placeholder="Generated subject line will appear here..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-2.5 text-sm font-medium text-zinc-100 placeholder-zinc-600 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-60"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-2.5 text-sm font-medium text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
           />
         </div>
 
@@ -187,12 +184,11 @@ export function EmailEditor({
             onChange={(e) => onBodyChange(e.target.value)}
             disabled={isBusy}
             placeholder="Your AI-generated or refined email will appear here. You can edit any part directly before copying or sending."
-            className="w-full flex-1 resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-3.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-60"
+            className="w-full flex-1 resize-y rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-3.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
           />
         </div>
       </div>
 
-      {/* Footer Actions: Copy + Send */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 bg-zinc-950/40 px-5 py-4 sm:px-6">
         <CopyExportBar subject={subject} body={body} />
 

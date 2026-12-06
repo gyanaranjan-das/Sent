@@ -1,9 +1,9 @@
 import { Loader2, Sparkles, Wand2 } from 'lucide-react';
+import { Button } from '../../components/ui/button.jsx';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs.jsx';
 import { IMPROVEMENT_MODES, QUICK_EXAMPLES } from '../../constants/emailOptions.js';
-import { Button } from '../ui/button.jsx';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs.jsx';
-import { LengthSelector } from './LengthSelector.jsx';
-import { ToneSelector } from './ToneSelector.jsx';
+import { LengthSelector } from '../length-control/LengthSelector.jsx';
+import { ToneSelector } from '../tone-selection/ToneSelector.jsx';
 
 export function ComposePanel({
   activeTab,
@@ -76,7 +76,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={2500}
                 placeholder="e.g., Write an email to a software company requesting an internship opportunity in frontend development..."
-                className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-60"
+                className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
               />
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -87,7 +87,7 @@ export function ComposePanel({
                     type="button"
                     disabled={isBusy}
                     onClick={() => onApplyExample(example)}
-                    className="rounded-md border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] font-medium text-zinc-400 transition hover:border-violet-500/40 hover:text-violet-300 disabled:opacity-50"
+                    className="rounded-md border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] font-medium text-zinc-400 transition hover:border-sky-500/40 hover:text-sky-300 disabled:opacity-50"
                   >
                     {example.label}
                   </button>
@@ -110,7 +110,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={1500}
                 placeholder="Recipient name, your role, key skills, or deadline..."
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-60"
+                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
               />
             </div>
           </TabsContent>
@@ -131,7 +131,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={300}
                 placeholder="Paste existing subject line..."
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-60"
+                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
               />
             </div>
 
@@ -153,7 +153,7 @@ export function ComposePanel({
                 disabled={isBusy}
                 maxLength={10000}
                 placeholder="Paste your rough draft or email content here to fix grammar, improve clarity, or rewrite in a new tone..."
-                className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-60"
+                className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
               />
             </div>
 
@@ -172,7 +172,7 @@ export function ComposePanel({
                       onClick={() => onImprovementModeChange(mode.id)}
                       className={`rounded-xl border px-3 py-2 text-left transition ${
                         isSelected
-                          ? 'border-violet-500 bg-violet-600/15 text-violet-100'
+                          ? 'border-sky-500 bg-sky-500/15 text-sky-100'
                           : 'border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                       }`}
                     >

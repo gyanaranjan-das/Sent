@@ -27,7 +27,7 @@ export function LengthSelector({ value, onChange, disabled = false }) {
               aria-checked={isSelected}
               disabled={disabled}
               onClick={() => onChange(length.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-violet-500/50 disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-sky-500/50 disabled:cursor-not-allowed disabled:opacity-50 ${
                 isSelected
                   ? 'bg-zinc-800 text-zinc-100 shadow-sm'
                   : 'text-zinc-400 hover:text-zinc-200'
