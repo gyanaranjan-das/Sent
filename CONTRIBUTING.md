@@ -18,8 +18,6 @@ Thank you for your interest in contributing to **SENT**! We welcome bug reports,
 
 ## Development Setup
 
-See [docs/development-guide.md](docs/development-guide.md) for full local setup instructions.
-
 ```bash
 # Backend
 cd backend && npm install && cp .env.example .env && npm run dev

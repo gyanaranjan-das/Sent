@@ -34,6 +34,6 @@ cd backend && npm run lint && npm test
 cd frontend && npm run lint && npm test && npm run build
 ```
 
-## Docs
+## Links
 
-[Backend](backend/README.md) · [Frontend](frontend/README.md) · [API Reference](docs/api-reference.md) · [Self-Hosting](docs/self-hosting.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Backend](backend/README.md) · [Frontend](frontend/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
