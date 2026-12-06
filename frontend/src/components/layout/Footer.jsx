@@ -14,7 +14,7 @@ export function Footer() {
           <Link to="/" className="transition hover:text-zinc-200">
             Home
           </Link>
-          <Link to="/workspace" className="transition hover:text-zinc-200">
+          <Link to="/app/write" className="transition hover:text-zinc-200">
             Workspace
           </Link>
           <Link to="/about" className="transition hover:text-zinc-200">

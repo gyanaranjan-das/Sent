@@ -31,7 +31,7 @@ export function Navbar({ health }) {
           <NavLink to="/" end className={navLinkClass}>
             Overview
           </NavLink>
-          <NavLink to="/workspace" className={navLinkClass}>
+          <NavLink to="/app/write" className={navLinkClass}>
             Workspace
           </NavLink>
           <NavLink to="/about" className={navLinkClass}>

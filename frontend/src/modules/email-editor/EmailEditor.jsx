@@ -23,6 +23,8 @@ export function EmailEditor({
   onRegenerate,
   onRevertToGenerated,
   onQuickRefine,
+  onTransferToImprove,
+  onTransferToRewrite,
   onReset,
   onOpenSendModal,
   activeTone,
@@ -158,6 +160,26 @@ export function EmailEditor({
           <Sparkles className="h-3 w-3 text-sky-400" />
           Apply {activeTone} Tone
         </button>
+        {onTransferToImprove && (
+          <button
+            type="button"
+            disabled={!body.trim() || isBusy}
+            onClick={onTransferToImprove}
+            className="ml-auto rounded-md border border-[#29364F] bg-[#151D30] px-2.5 py-1 text-[11px] font-medium text-[#5BE2F5] transition hover:border-[#5BE2F5]/50 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Open in Improve →
+          </button>
+        )}
+        {onTransferToRewrite && (
+          <button
+            type="button"
+            disabled={!body.trim() || isBusy}
+            onClick={onTransferToRewrite}
+            className="rounded-md border border-[#29364F] bg-[#151D30] px-2.5 py-1 text-[11px] font-medium text-[#5BE2F5] transition hover:border-[#5BE2F5]/50 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Open in Rewrite →
+          </button>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">

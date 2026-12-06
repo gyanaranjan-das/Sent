@@ -147,7 +147,7 @@ export function LandingPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/workspace">
+              <Link to="/app/write">
                 <Button variant="primary" size="lg">
                   Start Writing
                   <ArrowRight className="h-4 w-4" />
@@ -328,7 +328,7 @@ export function LandingPage() {
                 Let SENT turn that thought into a message worth sending—no account required.
               </p>
               <div className="mt-6">
-                <Link to="/workspace">
+                <Link to="/app/write">
                   <Button variant="primary" size="lg" className="w-full sm:w-auto">
                     Start Writing
                     <ArrowRight className="h-4 w-4" />

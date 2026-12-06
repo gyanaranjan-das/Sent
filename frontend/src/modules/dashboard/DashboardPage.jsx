@@ -1,17 +1,24 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useNavigate, useParams } from 'react-router-dom';
 import { WorkspaceSidebar } from '../../components/layout/WorkspaceSidebar.jsx';
 import { WRITING_TONES } from '../../constants/emailOptions.js';
 import { useEmailDelivery } from '../../hooks/useEmailDelivery.js';
 import { useEmailGeneration } from '../../hooks/useEmailGeneration.js';
 import { useEmailImprovement } from '../../hooks/useEmailImprovement.js';
 import { useEmailRewrite } from '../../hooks/useEmailRewrite.js';
+import { NotFoundPage } from '../../pages/NotFoundPage.jsx';
 import { SendEmailModal } from '../email-delivery/SendEmailModal.jsx';
 import { EmailEditor } from '../email-editor/EmailEditor.jsx';
 import { ComposePanel } from '../email-generation/ComposePanel.jsx';
 
+const VALID_MODES = ['write', 'improve', 'rewrite'];
+
 export function DashboardPage({ health }) {
-  const [activeMode, setActiveMode] = useState('write'); // write | improve | rewrite
+  const { mode } = useParams();
+  const navigate = useNavigate();
+  const activeMode = mode || 'write';
+
   const [description, setDescription] = useState('');
   const [context, setContext] = useState('');
   const [draftSubject, setDraftSubject] = useState('');
@@ -33,6 +40,27 @@ export function DashboardPage({ health }) {
   const { isImproving, improve } = useEmailImprovement();
   const { isRewriting, rewrite } = useEmailRewrite();
   const { isSending, send } = useEmailDelivery();
+
+  if (mode && !VALID_MODES.includes(mode)) {
+    return <NotFoundPage />;
+  }
+
+  const handleModeChange = (nextMode) => {
+    navigate(`/app/${nextMode}`);
+  };
+
+  const handleTransferToMode = (targetMode) => {
+    if (editedSubject.trim() || editedBody.trim()) {
+      setDraftSubject(editedSubject);
+      setDraftBody(editedBody);
+    }
+    navigate(`/app/${targetMode}`);
+    toast.success(
+      targetMode === 'improve'
+        ? 'Draft loaded into Improve Email.'
+        : 'Draft loaded into Rewrite Email.'
+    );
+  };
 
   const isBusy = isGenerating || isImproving || isRewriting;
   const hasGeneratedBaseline = Boolean(generatedSubject || generatedBody);
@@ -186,7 +214,7 @@ export function DashboardPage({ health }) {
       </div>
 
       <div className="flex flex-col gap-6 lg:flex-row">
-        <WorkspaceSidebar activeMode={activeMode} onModeChange={setActiveMode} />
+        <WorkspaceSidebar activeMode={activeMode} onModeChange={handleModeChange} />
 
         <div className="grid flex-1 grid-cols-1 gap-6 xl:grid-cols-12">
           <div className="xl:col-span-5">
@@ -229,6 +257,8 @@ export function DashboardPage({ health }) {
               onRegenerate={handleRegenerate}
               onRevertToGenerated={handleRevertToGenerated}
               onQuickRefine={handleQuickRefine}
+              onTransferToImprove={() => handleTransferToMode('improve')}
+              onTransferToRewrite={() => handleTransferToMode('rewrite')}
               onReset={handleResetEditor}
               onOpenSendModal={() => setIsSendModalOpen(true)}
               activeTone={activeToneLabel}
