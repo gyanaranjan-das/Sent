@@ -30,10 +30,10 @@ function AppShell() {
   }, []);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#0B1020] text-[#F5F7FC]">
+    <div className="relative flex min-h-screen flex-col bg-[#384959] text-[#F4F8FD]">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(25,91,220,0.18),transparent)]"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(136,189,242,0.22),transparent)]"
       />
       <Navbar health={health} />
       <div className="flex-1">
@@ -52,9 +52,9 @@ function AppShell() {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: '#151D30',
-            color: '#F5F7FC',
-            border: '1px solid #29364F',
+            background: '#2C3A47',
+            color: '#F4F8FD',
+            border: '1px solid rgba(136,189,242,0.35)',
             fontSize: '13px',
           },
         }}

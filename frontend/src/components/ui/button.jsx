@@ -3,11 +3,11 @@ import { cn } from '../../lib/utils.js';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-[#195BDC] to-[#1247B5] text-[#F5F7FC] shadow-lg shadow-[#0B1020]/60 hover:from-[#2167EE] hover:to-[#195BDC]',
+    'bg-gradient-to-r from-[#88BDF2] to-[#BDDDFC] text-[#1D2935] shadow-lg shadow-[#1D2935]/30 hover:from-[#99C8F5] hover:to-[#CFE7FE]',
   secondary:
-    'border border-[#29364F] bg-[#151D30] text-[#F5F7FC] hover:border-[#3A4C6E] hover:bg-[#1C2740]',
-  light: 'bg-[#F5F7FC] text-[#0B1020] shadow-sm hover:bg-white',
-  ghost: 'text-[#9BA8BD] hover:bg-[#1C2740] hover:text-[#F5F7FC]',
+    'border border-[#6A89A7]/50 bg-[#43576A]/90 text-[#F4F8FD] hover:border-[#88BDF2]/70 hover:bg-[#6A89A7]/40',
+  light: 'bg-[#BDDDFC] text-[#1D2935] shadow-sm hover:bg-[#D4EAFE]',
+  ghost: 'text-[#BDDDFC] hover:bg-[#6A89A7]/30 hover:text-[#F4F8FD]',
 };
 
 const SIZE_CLASSES = {
@@ -23,7 +23,7 @@ export const Button = forwardRef(
         ref={ref}
         type={type}
         className={cn(
-          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-violet-500/50 disabled:cursor-not-allowed disabled:opacity-45',
+          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#88BDF2]/60 disabled:cursor-not-allowed disabled:opacity-45',
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           className

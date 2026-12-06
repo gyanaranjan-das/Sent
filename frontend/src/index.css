@@ -1,16 +1,26 @@
 @import "tailwindcss";
 
+/* Stormy Morning — 60-30-10 Color System */
 :root {
-  --sent-primary: #195BDC;
-  --sent-accent: #5BE2F5;
-  --sent-bg: #0B1020;
-  --sent-surface: #151D30;
-  --sent-elevated: #1C2740;
-  --sent-text: #F5F7FC;
-  --sent-text-muted: #9BA8BD;
-  --sent-border: #29364F;
-  --sent-success: #22C58B;
-  --sent-error: #EF6262;
+  /* 60% Dominant */
+  --sent-bg: #384959;
+  --sent-bg-deep: #2C3A47;
+
+  /* 30% Secondary */
+  --sent-secondary: #6A89A7;
+  --sent-surface: #43576A;
+  --sent-elevated: #4E667D;
+  --sent-border: rgba(189, 221, 252, 0.22);
+
+  /* 10% Accent */
+  --sent-accent: #88BDF2;
+  --sent-accent-soft: #BDDDFC;
+
+  /* Typography & Feedback */
+  --sent-text: #F4F8FD;
+  --sent-text-muted: #BDDDFC;
+  --sent-success: #34D399;
+  --sent-error: #FDA4AF;
 }
 
 @layer base {
@@ -35,10 +45,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--sent-border);
+  background: var(--sent-secondary);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b4d70;
+  background: var(--sent-accent);
 }
