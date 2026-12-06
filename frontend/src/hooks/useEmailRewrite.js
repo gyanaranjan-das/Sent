@@ -5,7 +5,7 @@ export function useEmailRewrite() {
   const [isRewriting, setIsRewriting] = useState(false);
   const [error, setError] = useState(null);
 
-  const rewrite = useCallback(async ({ subject, body, tone, length }) => {
+  const rewrite = useCallback(async ({ subject, body, tone, length, personaId, persona }) => {
     if (!body?.trim() || body.trim().length < 5) {
       const message = 'Please provide at least 5 characters of email content to rewrite.';
       setError(message);
@@ -20,6 +20,8 @@ export function useEmailRewrite() {
         body,
         tone,
         length,
+        personaId,
+        persona,
       });
       return response.data;
     } catch (err) {
