@@ -149,23 +149,27 @@ export function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#F0F4F8] sm:text-5xl">
+            <h1 className="animate-hero-in font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-[#F0F4F8] sm:text-6xl">
               Write emails that{' '}
-              <span className="bg-gradient-to-r from-[#94A3B8] to-[#3B82F6] bg-clip-text text-transparent">
-                sound like you.
-              </span>
+              <span className="text-[#60A5FA]">sound like you.</span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#94A3B8]/85">
+            <p
+              style={{ animationDelay: '90ms' }}
+              className="animate-hero-in mt-4 max-w-md text-sm leading-relaxed text-[#94A3B8]"
+            >
               Turn your thoughts into clear, professional, and well-written emails with the power
               of AI. Describe it. Refine it. Send it.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div
+              style={{ animationDelay: '170ms' }}
+              className="animate-hero-in mt-8 flex flex-wrap items-center gap-3"
+            >
               <Link to="/app/write">
-                <Button variant="primary" size="lg">
+                <Button variant="primary" size="lg" className="group">
                   Start Writing
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Button>
               </Link>
               <a href="#how-it-works">
@@ -177,7 +181,7 @@ export function LandingPage() {
           </div>
 
           {/* Product Preview */}
-          <div className="lg:col-span-6">
+          <div style={{ animationDelay: '130ms' }} className="animate-hero-in lg:col-span-6">
             <div className="rounded-2xl border border-[#262D38]/45 bg-[#262D38]/20 p-5 shadow-2xl backdrop-blur-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#262D38]/35 pb-3.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#F0F4F8]">
